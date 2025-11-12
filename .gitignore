@@ -1,0 +1,39 @@
+# LaTeX intermediate and output files
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.fdb_latexmk
+*.synctex.gz
+*.synctex
+
+# Latexmk and build directories
+build/
+/_minted-
+
+# Generated PDFs (remove this line if you want to keep compiled PDFs in the repo)
+*.pdf
+
+# Other artifacts
+*.gz
+*.zip
+*.tar
+
+# Editors and OS
+.vscode/
+Thumbs.db
+.DS_Store
+
+#images
+img/

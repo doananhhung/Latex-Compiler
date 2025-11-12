@@ -1,0 +1,1029 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% LỚP VĂN BẢN VÀ CÁC GÓI LỆNH CƠ BẢN
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[12pt, a4paper, oneside]{report}
+
+% --- Font and Language Settings ---
+\usepackage[T5]{fontenc} % Encoding for Vietnamese
+\usepackage[utf8]{inputenc} % Input encoding
+\usepackage[vietnamese]{babel} % Vietnamese language support
+\usepackage{times} % Use Times New Roman font family
+
+% --- Page Layout ---
+\usepackage[left=3.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm]{geometry} % Set margins
+\usepackage{setspace}
+\setstretch{1.5} % Set line spacing to 1.5
+
+% --- Graphics, Math, and Tables ---
+\usepackage{graphicx} % For including images
+\usepackage{amsmath, amsfonts, amssymb} % For mathematical formulas
+\usepackage{tabularx} % For better tables
+\usepackage{booktabs} % For professional-looking tables
+\usepackage{float}
+
+% --- Headers, Footers, and Page Numbering ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{} % Clear all header and footer fields
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt} % No header rule
+
+% --- Captions ---
+\usepackage{caption}
+\captionsetup{font=it, size=small, labelfont=bf} % Italic captions
+\DeclareCaptionFormat{vi-table}{#1#2\\#3} % Table caption above
+\captionsetup[table]{format=vi-table, singlelinecheck=false, justification=centering, labelsep=newline}
+\captionsetup[figure]{justification=centering, labelsep=period}
+
+% --- References and Hyperlinks ---
+\usepackage{csquotes} % Required for biblatex with babel
+\usepackage[style=ieee, backend=biber, sorting=none]{biblatex} % IEEE citation style
+\addbibresource{references.bib} % The name of your .bib file
+\usepackage{hyperref} % For clickable links (TOC, citations, URLs)
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue,
+    pdfpagemode=FullScreen,
+}
+\urlstyle{rm}
+
+% % --- Code Listings (for Appendix) ---
+\usepackage{listings}
+% \lstset{
+%     language=Python,
+%     basicstyle=\ttfamily\small,
+%     keywordstyle=\color{blue},
+%     commentstyle=\color{green!40!black},
+%     stringstyle=\color{purple},
+%     breaklines=true,
+%     showstringspaces=false,
+%     frame=single,
+%     numbers=left,
+%     numberstyle=\tiny\color{gray}
+% }
+
+% --- Custom Commands ---
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% BẮT ĐẦU NỘI DUNG VĂN BẢN
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+% ===============================================================
+% TRANG BÌA
+% ===============================================================
+\begin{titlepage}
+    \centering
+    \begin{tabular}{c}
+        \textbf{BỘ GIÁO DỤC VÀ ĐÀO TẠO} \\
+        \textbf{TRƯỜNG ĐẠI HỌC PHENIKAA}
+    \end{tabular}
+    
+    \vfill % Vertical space
+    
+    {\Huge \bfseries BÁO CÁO BÀI TẬP LỚN} \\[0.5cm]
+    {\Large \bfseries HỌC PHẦN: THỊ GIÁC MÁY TÍNH} \\[2cm]
+    
+    \HRule \\[0.4cm]
+    { \Large \bfseries TÊN ĐỀ TÀI: \\[0.5cm]
+      \huge \bfseries SIÊU PHÂN GIẢI ẢNH SỬ DỤNG RRDBNET VÀ MÔ HÌNH KHUẾCH TÁN} \\
+    \HRule \\[2cm]
+    
+    \vfill % Vertical space
+
+    \vfill
+
+    {\large Hà Nội – \the\year}
+\end{titlepage}
+
+
+% ===============================================================
+% CÁC PHẦN ĐẦU BÁO CÁO
+% ===============================================================
+\pagenumbering{roman} % Use Roman numerals for front matter
+
+% --- BẢNG PHÂN CÔNG NHIỆM VỤ ---
+\chapter*
+{Bảng phân công nhiệm vụ}
+\begin{table}[h!]
+    \centering
+    \caption*{Bảng phân công nhiệm vụ và mức độ hoàn thành}
+    \label{tab:my_label}
+    \begin{tabularx}{\textwidth}{c l l X c}
+        \toprule
+        \textbf{STT} & \textbf{Họ và tên} & \textbf{Mã sinh viên} & \textbf{Nhiệm vụ được phân công} & \textbf{Mức độ hoàn thành} \\
+        \midrule
+        \addlinespace % Thêm một chút khoảng trắng để thoáng hơn
+        1 & Đinh Việt Hoàng & 23010051 & Tìm hiểu lý thuyết, xây dựng và huấn luyện hai mô hình RRBD và Diffusion, quản lý dự án, viết báo cáo. & 100\% \\
+        \addlinespace
+        2 & Đoàn Anh Hùng & 23010022 & Tìm hiểu lý thuyết, tìm kiếm và xử lý dữ liệu. Xây dựng giao diện người dùng. Làm slide trình bày.& 100\% \\
+        \addlinespace
+        3 & Nguyễn Quốc Hiếu & 23010170 & Tìm hiểu lý thuyết, viết chương trình đánh giá mô hình. & 100\% \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\newpage
+
+% --- TÓM TẮT ---
+\chapter*{Tóm tắt quá trình thực hiện}
+\addcontentsline{toc}{chapter}{Tóm tắt quá trình thực hiện}
+Dự án này tập trung vào việc triển khai và khám phá các kỹ thuật siêu phân giải ảnh (SR) tiên tiến sử dụng học sâu. Các phương pháp chính được thực hiện bao gồm: phép nội suy song khối (Bicubic), mạng RRDBNet, và các mô hình khuếch tán có điều kiện dựa trên U-Net. Dự án đã xây dựng thành công các quy trình (pipeline) để tiền xử lý dữ liệu, huấn luyện mô hình và kiểm thử cho các phương pháp khác nhau, bao gồm: RRDBNet độc lập, mô hình khuếch tán tinh chỉnh kết quả từ phép nội suy song khối và mô hình khuếch tán tinh chỉnh kết quả từ chính RRDBNet. Báo cáo này sẽ trình bày chi tiết về cơ sở lý thuyết, phương pháp thực hiện, quá trình thực nghiệm và kết quả đạt được của dự án.
+\newpage
+
+% --- MỤC LỤC VÀ DANH MỤC ---
+\tableofcontents
+\newpage
+\listoffigures
+\addcontentsline{toc}{chapter}{Danh mục hình ảnh}
+\newpage
+\listoftables
+\addcontentsline{toc}{chapter}{Danh mục bảng biểu}
+\newpage
+
+% --- DANH MỤC CHỮ VIẾT TẮT ---
+\chapter*{Danh mục chữ viết tắt}
+\addcontentsline{toc}{chapter}{Danh mục chữ viết tắt}
+\begin{tabularx}{\textwidth}{lX}
+    \textbf{SR} & Super-Resolution (Siêu phân giải) \\
+    \textbf{HR} & High-Resolution (Phân giải cao) \\
+    \textbf{LR} & Low-Resolution (Phân giải thấp) \\
+    \textbf{RRDB} & Residual-in-Residual Dense Block \\
+    \textbf{DDPM} & Denoising Diffusion Probabilistic Models \\
+    \textbf{DDIM} & Denoising Diffusion Implicit Models \\
+    \textbf{CNN} & Convolutional Neural Network (Mạng nơ-ron tích chập) \\
+    \textbf{PSNR} & Peak Signal-to-Noise Ratio (Tỷ số tín hiệu trên nhiễu đỉnh) \\
+    \textbf{SSIM} & Structural Similarity Index (Chỉ số tương đồng cấu trúc) \\
+\end{tabularx}
+\newpage
+
+
+% ===============================================================
+% NỘI DUNG CHÍNH
+% ===============================================================
+\pagenumbering{arabic} % Switch to Arabic numerals for main content
+\setcounter{page}{1}
+
+% --- MỞ ĐẦU ---
+\chapter*{Mở đầu}
+\addcontentsline{toc}{chapter}{Mở đầu}
+Siêu phân giải ảnh (Super-Resolution - SR) là một bài toán kinh điển và quan trọng trong lĩnh vực thị giác máy tính, với mục tiêu tái tạo một ảnh có độ phân giải cao (HR) từ một ảnh có độ phân giải thấp (LR). Kỹ thuật này có nhiều ứng dụng thực tiễn giá trị như cải thiện chất lượng hình ảnh y tế, tăng cường chi tiết trong ảnh vệ tinh, tối ưu hóa video streaming và phục chế phim ảnh cũ.
+
+\textbf{Mục đích} của đề tài là tìm hiểu, triển khai và so sánh hiệu quả của các phương pháp SR hiện đại dựa trên học sâu, cụ thể là mạng RRDBNet và mô hình khuếch tán có điều kiện.
+
+\textbf{Đối tượng và phạm vi nghiên cứu} của đề tài tập trung vào các mô hình và quy trình xử lý sau:
+\begin{enumerate}
+    \item \textbf{Nội suy song khối:} Được sử dụng như một phương pháp cơ sở (baseline) để so sánh.
+    \item \textbf{Mạng RRDBNet độc lập:} Huấn luyện và đánh giá RRDBNet như một mô hình SR hoàn chỉnh.
+    \item \textbf{Mô hình khuếch tán tinh chỉnh kết quả nội suy song khối:} Xây dựng một pipeline trong đó mô hình U-Net học cách dự đoán và bù đắp phần dư (residual) giữa ảnh HR thật và ảnh HR được tạo bởi phương pháp nội suy song khối.
+    \item \textbf{Mô hình khuếch tán tinh chỉnh kết quả của RRDBNet:} Một pipeline nâng cao trong đó mô hình U-Net được huấn luyện để tinh chỉnh kết quả đầu ra từ RRDBNet, nhằm mục tiêu phục hồi các chi tiết ảnh ở mức độ cao hơn nữa.
+\end{enumerate}
+
+\textbf{Ý nghĩa của đề tài} nằm ở việc áp dụng và kiểm chứng các kỹ thuật SR tiên tiến, cung cấp một cái nhìn tổng quan và so sánh trực diện giữa các phương pháp, từ đó mở ra các hướng phát triển và ứng dụng tiềm năng trong tương lai. Bộ mã nguồn và các mô hình đã được huấn
+luyện từ đề tài có thể trở thành một nền tảng vững chắc để phát triển các ứng dụng thương
+mại hoặc phục vụ cho các nghiên cứu sâu hơn trong tương lai.
+
+Mã nguồn của dự án có thể truy cập trực tiếp qua đường dẫn \url{https://github.com/Hoang604/computer_vision_project}
+
+
+% --- CHƯƠNG 1 ---
+\chapter{Giới thiệu}
+\section{Đặt vấn đề, giới thiệu bài toán}
+% Bài toán siêu phân giải ảnh có thể được định nghĩa là việc tìm kiếm một hàm ánh xạ $F$ sao cho $I_{HR} = F(I_{LR})$, trong đó $I_{LR}$ là ảnh đầu vào có độ phân giải thấp và $I_{HR}$ là ảnh đầu ra có độ phân giải cao mong muốn. Đây là một bài toán ngược (inverse problem) vì có vô số ảnh HR có thể tương ứng với một ảnh LR duy nhất, khiến cho việc tái tạo chi tiết một cách chính xác trở nên đầy thách thức. Các phương pháp truyền thống như nội suy song khối (bicubic) thường tạo ra kết quả bị mờ và thiếu các chi tiết tần số cao. Sự trỗi dậy của học sâu đã mang lại những bước đột phá cho bài toán này, với các mô hình có khả năng học các đặc trưng phức tạp và tạo ra hình ảnh sắc nét, chân thực hơn.
+Bài toán siêu phân giải ảnh (\textit{Image Super-Resolution}) là một quá trình kỹ thuật nhằm khôi phục hoặc tạo ra một phiên bản ảnh có độ phân giải cao ($I_{HR}$) từ một ảnh đầu vào có độ phân giải thấp ($I_{LR}$). Về mặt toán học, mục tiêu là tìm kiếm một hàm ánh xạ tối ưu $F$ sao cho $I_{HR} \approx F(I_{LR})$.
+
+Đây là một \textbf{bài toán ngược} (\textit{ill-posed inverse problem}) đầy thách thức. Bởi lẽ, thông tin có trong ảnh $I_{LR}$ hoàn toàn không đủ để mô tả các chi tiết phức tạp như vân bề mặt, các cạnh, kết cấu sắc nét có trong ảnh $I_{HR}$ gốc. Do đó, tồn tại vô số ảnh $I_{HR}$ khác nhau mà khi bị hạ tỷ lệ đều có thể cho ra cùng một ảnh $I_{LR}$ duy nhất. Nhiệm vụ của hàm $F$ không chỉ là ``phóng to'' ảnh, mà còn phải ``suy đoán'' và tái tạo lại những chi tiết đã mất một cách hợp lý và chân thực.
+
+Các phương pháp truyền thống, chẳng hạn như nội suy song khối (\textit{bicubic interpolation}), hoạt động dựa trên việc nội suy giá trị các điểm ảnh mới từ những điểm ảnh đã biết. Tuy nhiên, vì không có khả năng bổ sung thông tin mới mà chỉ đơn thuần là làm mịn, chúng thường chỉ tạo ra kết quả bị mờ, các cạnh bị nhòe và thiếu sức sống, không đáp ứng được yêu cầu về chất lượng hình ảnh trong các ứng dụng thực tế.
+
+% Sự trỗi dậy của học sâu, đặc biệt là các \textbf{mạng nơ-ron tích chập} (\textit{Convolutional Neural Networks -- CNNs}) và gần đây là các \textbf{mô hình đối nghịch tạo sinh} (\textit{Generative Adversarial Networks -- GANs}) hay \textbf{mô hình khuếch tán} (\textit{Diffusion Models}), đã mang lại một cuộc cách mạng cho lĩnh vực này. Khác với các phương pháp truyền thống chỉ có thể tạo ảnh độ phân giải cao từ thông tin có sẵn, các mô hình học sâu có khả năng học các mối quan hệ phức tạp và phi tuyến giữa các cặp ảnh phân giải thấp và cao miễn là có đủ dữ liệu. Chúng không chỉ nội suy, mà còn ``học'' cách tạo ra (hay ``tưởng tượng'' ra) các chi tiết tần số cao một cách đáng tin cậy, từ đó tạo ra những hình ảnh $I_{HR}$ sắc nét, chi tiết và có \textit{chất lượng cảm nhận} (\textit{perceptual quality}) vượt trội so với trước đây.
+
+% Đặc biệt, dựa vào quá trình inverse có tính ngẫu nhiên của mình, \textbf{Diffusion Model} có một lợi thế vượt trội đó là mỗi lần chạy sẽ cho ra một kết quả khác nhau, đưa ra được nhiều ảnh $I_{HR}$ tương ứng cho mỗi ảnh $I_{LR}$. Đây là một lợi thế vô cùng mạnh mẽ bởi tính chất của tác vụ Image Super-Resolution
+
+Kỷ nguyên của học sâu đã đánh dấu một bước chuyển dịch mạnh mẽ trong lĩnh vực siêu phân giải hình ảnh, được dẫn dắt bởi sự phát triển của \textbf{mạng nơ-ron tích chập} (\textit{Convolutional Neural Networks -- CNNs}), \textbf{mạng đối nghịch tạo sinh} (\textit{Generative Adversarial Networks -- GANs}), và đỉnh cao là các \textbf{mô hình khuếch tán} (\textit{Diffusion Models}). Vượt qua giới hạn của các thuật toán cổ điển, vốn bị giới hạn trong việc nội suy tuyến tính, các mô hình học sâu có khả năng học được ánh xạ phức tạp và phi tuyến từ không gian ảnh phân giải thấp sang không gian ảnh phân giải cao. Thay vì chỉ đơn thuần phục hồi, chúng có khả năng tổng hợp một cách hợp lý các chi tiết tần số cao, từ đó tạo ra những hình ảnh $I_{HR}$ đạt được \textit{chất lượng cảm nhận} (\textit{perceptual quality}) cao, một tiêu chí đánh giá gần với tri giác của con người.
+
+Đặc biệt, \textbf{Mô hình Khuếch tán - Diffusion Model} đã mở ra một hướng đi mới với một ưu thế vượt trội: khả năng tạo sinh đa dạng (generative diversity). Bản chất ngẫu nhiên (stochastic) của quá trình khuếch tán ngược cho phép mô hình tạo ra một phân bố các kết quả $I_{HR}$ tiềm năng từ một đầu vào $I_{LR}$ duy nhất. Đặc tính one-to-many này là một lợi thế chiến lược, bởi nó giải quyết trực tiếp bản chất bất định (ill-posed nature) cố hữu của bài toán siêu phân giải, mang lại một không gian giải pháp phong phú và thực tế hơn.
+
+
+\section{Các công trình nghiên cứu liên quan}
+% Lĩnh vực siêu phân giải ảnh đã có nhiều bước tiến lớn. Các phương pháp ban đầu dựa trên nội suy đơn giản. Sau đó, các mô hình dựa trên mạng nơ-ron tích chập (CNN) như SRCNN \cite{dong2015image} đã cho thấy hiệu quả vượt trội. Gần đây, các kiến trúc phức tạp hơn như mạng GAN (Generative Adversarial Network), cụ thể là SRGAN \cite{ledig2017photo}, và đặc biệt là mạng RRDBNet trong ESGRAN \cite{wang2018esrgan} đã đặt ra những tiêu chuẩn mới về chất lượng ảnh.
+% Một hướng tiếp cận mới và đầy hứa hẹn là sử dụng các mô hình khuếch tán (Diffusion Models). Công trình tiêu biểu trong lĩnh vực này là SRDiff \cite{li2021srdiff}, đã chứng minh rằng mô hình khuếch tán có thể tạo ra các kết quả siêu phân giải với độ chân thực cao bằng cách tinh chỉnh dần dần từ một ảnh nhiễu. Dự án này lấy cảm hứng và phát triển dựa trên các ý tưởng từ RRDBNet và SRDiff.
+Lĩnh vực siêu phân giải ảnh một nguồn (\textit{Single Image Super-Resolution} - SISR) đã chứng kiến nhiều bước tiến vượt bậc trong những năm trở lại đây. Các phương pháp ban đầu, vốn dựa trên các thuật toán nội suy đơn giản như song khối (\textit{bicubic}), thường tạo ra kết quả mờ và thiếu các chi tiết tần số cao.
+
+Cuộc cách mạng bắt đầu với sự trỗi dậy của Deep learning, có thể phân thành nhiều hướng tiếp cận chính. Hướng thứ nhất là các \textbf{phương pháp hướng đến PSNR} (\textit{PSNR-
+oriented}), với mục tiêu chính là tối thiểu hóa sai số toàn phương trung bình (MSE) giữa ảnh khôi phục và ảnh gốc. SRCNN \cite{dong2015image} là công trình tiên phong trong hướng nghiên cứu này. Các nghiên cứu sau đó tiếp tục cố gắng cải thiện kết quả bằng các kỹ thuật như học phần dư. Mặc dù đạt được chỉ số PSNR cao, ảnh sinh ra từ các mô hình này thường quá mịn, thiếu các chi tiết phức tạp(\textit{over-smoothing}), làm cho ảnh thiếu đi sự tự nhiên.
+
+Để giải quyết vấn đề này, \textbf{phương pháp dựa trên GAN} (\textit{GAN-driven}) ra đời nhằm cải thiện chất lượng cảm nhận (\textit{perceptual quality}). SRGAN \cite{ledig2017photo} là công trình đột phá khi kết hợp hàm mất mát cảm nhận (content losses) và mất mát đối nghịch (adversarial losses) để tạo ra hình ảnh chân thực hơn. Nối tiếp thành công đó, ESRGAN \cite{wang2018esrgan}, một phiên bản cải tiến mạnh mẽ, đã nâng cao hiệu suất đáng kể thông qua việc điều chỉnh kiến trúc mạng với khối RRDBNet và tinh chỉnh hàm mất mát. Mặc dù kết quả khá tốt, nhưng việc huấn luyện mạng GAN thường xuyên phải đối mặt với vấn đề \textbf{mode-colapse}, khi mà mạng generator chỉ học ra một mode duy nhất đủ tốt để đánh lừa discriminator, làm mất đi sự đa dạng. Ngoài ra, việc huấn luyện mạng GAN rất khó hội tụ, đồng thời trong quá trình traning cần huấn luyện thêm một mạng discriminator, thứ không được sử dụng đến trong quá trình inference.
+
+Gần đây, các hướng tiếp cận mới và mạnh mẽ hơn đã xuất hiện. \textbf{Mô hình dựa trên luồng} (\textit{flow-based}) như SRFlow \cite{lugmayr2020srflow} giải quyết trực tiếp bản chất ``one-to-many'' của bài toán bằng cách học một ánh xạ khả nghịch, tuy nhiên, mô hình này bị đánh giá là có chi phí huấn luyện cao do cấu trúc phức tạp của nó. Song song đó, \textbf{mô hình khuếch tán} (\textit{Diffusion Models}) đang nổi lên như một hướng đi đầy hứa hẹn. Công trình tiêu biểu SRDiff \cite{li2022srdiff} đã chứng minh rằng mô hình khuếch tán có thể tạo ra các kết quả siêu phân giải với độ chân thực rất cao bằng cách khử nhiễu dần dần từ một trạng thái ngẫu nhiên.
+
+Dự án này được truyền cảm hứng và phát triển dựa trên những ý tưởng tiên tiến từ kiến trúc RRDBNet của ESRGAN và năng lực tạo sinh mạnh mẽ của các mô hình khuếch tán như SRDiff.
+
+
+\section{Bố cục của báo cáo}
+Báo cáo được tổ chức thành các chương như sau:
+\begin{itemize}
+    \item \textbf{Chương 1 - Giới thiệu:} Trình bày tổng quan về bài toán, các công trình liên quan và bố cục của báo cáo.
+    \item \textbf{Chương 2 - Phương pháp:} Mô tả chi tiết các phương pháp được sử dụng, bao gồm nội suy song khối, kiến trúc RRDBNet và nguyên lý hoạt động của mô hình khuếch tán có điều kiện.
+    \item \textbf{Chương 3 - Thực nghiệm:} Trình bày về quá trình chuẩn bị dữ liệu, thiết lập và huấn luyện mô hình, các độ đo đánh giá, kết quả thực nghiệm và các phân tích, bình luận.
+    \item \textbf{Kết luận:} Tóm tắt các kết quả đã đạt được, nêu ra các hạn chế của đề tài và đề xuất các hướng phát triển trong tương lai.
+\end{itemize}
+
+% --- CHƯƠNG 2 ---
+\chapter{Phương pháp siêu phân giải ảnh}
+\section{Tổng quan về các phương pháp được sử dụng}
+Trong khuôn khổ dự án, chúng em đã triển khai và so sánh ba phương pháp chính:
+\begin{enumerate}
+    \item \textbf{Nội suy song khối (Bicubic Interpolation):} Được sử dụng làm phương pháp cơ sở (baseline) để so sánh.
+    \item \textbf{Mạng RRDBNet:} Một mô hình học sâu mạnh mẽ cho việc siêu phân giải trực tiếp hoặc đóng vai trò như một thành phần trong các pipeline phức tạp hơn.
+    \item \textbf{Mô hình khuếch tán có điều kiện (Conditional Diffusion Model):} Dựa trên kiến trúc U-Net, được sử dụng để tinh chỉnh (refine) kết quả từ hai phương pháp trên bằng cách học phần dư (residual) giữa ảnh HR thực và ảnh SR được tạo ra.
+\end{enumerate}
+
+\section{Phương pháp Nội suy Song khối (Bicubic Interpolation)}
+
+Nội suy song khối là một kỹ thuật nội suy điểm ảnh 2D, được ứng dụng rộng rãi trong các tác vụ xử lý ảnh như tái tạo mẫu (resampling) và siêu phân giải. Phương pháp này hoạt động dựa trên nguyên lý chập (convolution) với một nhân (kernel) bậc ba, cho phép xấp xỉ giá trị của một điểm ảnh tại vị trí tọa độ thực bằng cách xét đến một vùng lân cận $4 \times 4$. So với các phương pháp bậc thấp hơn như Nội suy Láng giềng gần nhất (Nearest Neighbor Interpolation) hay Nội suy Song tuyến (Bilinear Interpolation), Nội suy Song khối cung cấp một sự cân bằng tốt hơn giữa hiệu quả tính toán và chất lượng hình ảnh, giảm thiểu đáng kể các hiệu ứng giả như khối vuông (blockiness) và duy trì độ mượt của các cạnh tốt hơn.
+
+\subsection{Mô hình Toán học}
+Mô hình toán học của phương pháp Nội suy Song khối mô tả cách thức ước tính giá trị cường độ $I$ tại một điểm có tọa độ thực $(x,y)$. Việc ước tính này được thực hiện dựa trên nguyên lý chập (convolution) giữa một vùng lân cận các điểm ảnh đã biết và một hàm nhân chập (kernel function).
+
+\subsubsection{Biểu thức tính toán}
+Do tính chất có thể tách rời (separable) của nhân chập, giá trị nội suy $I(x, y)$ có thể được tính toán hiệu quả thông qua hai quá trình chập 1D độc lập theo chiều ngang và chiều dọc. Biểu thức toán học tổng quát được cho bởi:
+$$
+I(x, y) = \sum_{i=0}^{3} \sum_{j=0}^{3} p_{ij} \cdot W(x - x_i) \cdot W(y - y_j)
+$$
+Trong đó, các thành phần được định nghĩa như sau:
+\begin{itemize}
+    \item $I(x, y)$: Giá trị cường độ được ước tính tại tọa độ $(x,y)$.
+    \item $p_{ij}$: Giá trị cường độ của các điểm ảnh trong lưới lân cận $4 \times 4$ bao quanh điểm $(x,y)$.
+    \item $(x_i, y_j)$: Tọa độ nguyên của điểm ảnh $p_{ij}$. Hiệu $(x - x_i)$ và $(y - y_j)$ biểu thị khoảng cách tương đối theo mỗi trục.
+    \item $W(s)$: Hàm nhân chập bậc ba (cubic convolution kernel), có vai trò xác định trọng số đóng góp của mỗi điểm ảnh lân cận. Trọng số này phụ thuộc vào khoảng cách tương đối $s$.
+\end{itemize}
+
+\subsubsection{Hàm nhân chập bậc ba}
+Hàm nhân chập $W(s)$ được sử dụng trong Nội suy Song khối là một hàm đa thức từng đoạn bậc ba (piecewise cubic polynomial). Một trong các dạng hàm được sử dụng rộng rãi nhất, do Keys đề xuất, có biểu thức:
+$$
+W(s) = \begin{cases}
+(a+2)|s|^3 - (a+3)|s|^2 + 1 & \text{với } 0 \le |s| < 1 \\
+a|s|^3 - 5a|s|^2 + 8a|s| - 4a & \text{với } 1 \le |s| < 2 \\
+0 & \text{với } |s| \ge 2
+\end{cases}
+$$
+Hàm số này xác định một cửa sổ hỗ trợ (support window) hữu hạn, trong đó chỉ các điểm ảnh có khoảng cách tương đối $|s| < 2$ mới có trọng số khác không và đóng góp vào kết quả nội suy. Hình dạng của hàm số được định nghĩa khác nhau cho hai khoảng $|s| \in [0, 1)$ và $|s| \in [1, 2)$, đảm bảo tính liên tục của cả hàm và đạo hàm bậc nhất tại các điểm nối.
+
+\subsubsection{Tham số \textit{a} và Lựa chọn nhân}
+Tham số $a$ trong biểu thức của $W(s)$ cho phép tinh chỉnh các thuộc tính của quá trình nội suy, ảnh hưởng trực tiếp đến độ sắc nét và các hiệu ứng giả (artifacts) của ảnh đầu ra.
+\begin{itemize}
+    \item Một giá trị phổ biến được lựa chọn trong nhiều ứng dụng là $a = -0.5$.
+    \item Lựa chọn này tương ứng với việc sử dụng nhân Catmull-Rom, một loại đường cong spline Hermite bậc ba. Nhân này được biết đến với khả năng tạo ra sự cân bằng hiệu quả giữa việc bảo toàn chi tiết cạnh và hạn chế hiện tượng giả viền (ringing artifacts), một nhược điểm thường gặp của các bộ lọc có đáp ứng tần số cao.
+\end{itemize}
+
+\section{Mạng RRDB (Residual-in-Residual Dense Block Network)}
+\subsection{Kiến trúc mô hình}
+Kiến trúc RRDBNet (Hình \ref{fig:generator}) là một cải tiến từ SRGAN, được giới thiệu trong công trình ESRGAN \cite{wang2018esrgan}. Điểm cốt lõi của RRDBNet là khối \textit{Residual-in-Residual Dense Block} (Hình \ref{fig:rrdb_block}).
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/generator.PNG} 
+    \caption{Sơ đồ kiến trúc của RRDBNet. 
+    \emph{Ghi chú.} Lấy từ \cite{ding2020small}. Cấp phép theo CC BY 4.0.}
+    \label{fig:generator}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/RRDB_block.PNG} 
+    \caption{Sơ đồ kiến trúc của một Residual-in-Residual Dense Block (RRDB). 
+    \emph{Ghi chú.} Lấy từ \cite{ding2020small}. Cấp phép theo CC BY 4.0.}
+    \label{fig:rrdb_block}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/Dense_block.PNG} 
+    \caption{Sơ đồ kiến trúc của Dense Block. 
+    \emph{Ghi chú.} Lấy từ \cite{ding2020small}. Cấp phép theo CC BY 4.0.}
+    \label{fig:dense_block}
+\end{figure}
+
+Một RRDB Block bao gồm nhiều Dense Block (Hình \ref{fig:dense_block}) được kết nối với nhau thông qua các kết nối tắt (residual connections). Mỗi Dense Block lại chứa các lớp tích chập mà đầu ra của mỗi lớp được nối với đầu vào của tất cả các lớp sau nó. Cấu trúc này cho phép mạng có độ sâu lớn, khả năng biểu diễn mạnh mẽ và tận dụng lại các đặc trưng ở nhiều cấp độ, giúp cải thiện dòng chảy gradient và hiệu quả huấn luyện.
+
+\subsection{Huấn luyện mô hình}
+Để đơn giản, ảnh $I_{LR}$ được trực tiếp ánh xạ qua $I_{HR}$ thông qua RRDBNet, không sử dụng discriminator giống như trong SRGAN \cite{ledig2017photo}. 
+
+\section{Mô hình khuếch tán có điều kiện}
+Mô hình khuếch tán (Diffusion Model) là một lớp các mô hình sinh xác suất (probabilistic generative model) được thiết kế để học một phân phối dữ liệu phức tạp $p(x)$ bằng cách học cách nghịch đảo một quá trình thêm nhiễu dần dần. Về mặt cơ chế, các mô hình này hoạt động dựa trên một chuỗi Markov ẩn (latent variable model) được định nghĩa bởi hai quá trình chính: \textbf{quá trình thuận (forward process)} và \textbf{quá trình ngược (reverse process)}.
+
+Ý tưởng cốt lõi là biến đổi một mẫu dữ liệu phức tạp $x_0$ thành một mẫu nhiễu đẳng hướng (isotropic noise) $x_t$ thông qua một quá trình thuận cố định (fixed) và không cần học. Sau đó, mô hình học cách thực hiện quá trình ngược để tái tạo lại dữ liệu gốc từ nhiễu. Quá trình ngược này được tham số hóa bởi một deep neural network, thường có kiến trúc U-Net, được huấn luyện để khử nhiễu (denoise) tại mỗi bước. Bằng cách tối ưu hóa một mục tiêu dựa trên giới hạn dưới biến phân (variational lower bound - VLB), mô hình học được cách ước tính lượng nhiễu đã được thêm vào và loại bỏ nó một cách tuần tự, từ đó tạo ra các mẫu dữ liệu mới và chất lượng cao.
+
+\subsection{Cơ sơ lý thuyết}
+\subsubsection*{1. Quá trình thuận (Forward Process)}
+Quá trình thuận, còn được gọi là quá trình khuếch tán, dần dần thêm nhiễu Gauss (Gaussian noise) vào dữ liệu đầu vào gốc $x_0$ theo một chuỗi Markov (Markov chain) gồm $T$ bước. Tại mỗi bước thời gian $t \in \{1, \ldots, T\}$, một lượng nhiễu nhỏ được thêm vào mẫu dữ liệu $x_{t-1}$ để tạo ra $x_t$. Quá trình này có thể được biểu diễn bằng công thức sau:
+\begin{equation}
+    q(x_t | x_{t-1}) = \mathcal{N}(x_t; \sqrt{1-\beta_t}x_{t-1}, \beta_t\mathbf{I})
+\end{equation}
+trong đó:
+\begin{itemize}
+    \item $x_t$ là trạng thái dữ liệu tại bước thời gian $t$.
+    \item $x_{t-1}$ là trạng thái dữ liệu tại bước thời gian $t-1$.
+    \item $\mathcal{N}(\cdot; \mu, \Sigma)$ biểu thị phân phối chuẩn (Normal distribution) với giá trị trung bình $\mu$ và ma trận hiệp phương sai $\Sigma$.
+    \item $\sqrt{1-\beta_t}$ là hệ số nhân cho $x_{t-1}$, kiểm soát lượng dữ liệu gốc còn lại.
+    \item $\beta_t$ là một hyperparameter (tham số siêu điều chỉnh) xác định lịch trình thêm nhiễu (noise schedule). 
+    Trong khi các phương pháp ban đầu thường sử dụng lịch trình tuyến tính, trong dự án này, chúng em triển khai một 
+    \textbf{lịch trình cosine (cosine schedule)} \cite{nichol2021improved} để cải thiện hiệu quả. 
+    Thay vì định nghĩa trực tiếp $\beta_t$, lịch trình này xác định $\bar{\alpha}_t$ 
+    (tích lũy của các giá trị $1-\beta_t$) theo một hàm cosine, sau đó suy ra $\beta_t$.
+    
+    Cụ thể, $\bar{\alpha}_t$ được định nghĩa như sau:
+    \begin{equation}
+        \bar{\alpha}_t = \frac{f(t)}{f(0)} \quad \text{với} \quad f(t) = \cos^2\left(\left(\frac{t/T + s}{1+s}\right) \cdot \frac{\pi}{2}\right)
+    \end{equation}
+    
+    Trong đó:
+    \begin{itemize}
+        \item $T$ là tổng số bước khuếch tán.
+        \item $s$ là một hằng số nhỏ để ngăn $\beta_t$ quá nhỏ khi $t$ gần 0. Chúng em sử đặt $s = 0.008$, giống như trong bài báo gốc \cite{nichol2021improved}.
+    \end{itemize}
+    
+    Từ đó, giá trị $\beta_t$ cho mỗi bước được tính bằng công thức:
+    \begin{equation}
+        \beta_t = 1 - \frac{\bar{\alpha}_t}{\bar{\alpha}_{t-1}}
+    \end{equation}
+    
+    Việc sử dụng lịch trình cosine giúp cho quá trình thêm nhiễu diễn ra từ từ ở các bước đầu và nhanh dần về sau, 
+    giúp mô hình khử nhiễu hiệu quả hơn ở các bước đầu, làm cho kết quả cuối cùng được tinh chỉnh ra là tốt nhất.
+
+    \item $\mathbf{I}$ là ma trận đơn vị, biểu thị nhiễu được thêm vào là nhiễu Gauss độc lập trên mỗi chiều.
+\end{itemize}
+Do tính chất của chuỗi Markov, phân phối của $x_t$ tại bất kỳ bước nào, biết $x_0$, có thể được viết dưới dạng công thức đóng:
+\begin{equation}
+    q(x_t | x_0) = \mathcal{N}(x_t; \sqrt{\bar{\alpha}_t}x_0, (1-\bar{\alpha}_t)\mathbf{I})
+\end{equation}
+với $\alpha_t = 1 - \beta_t$ và $\bar{\alpha}_t = \prod_{i=1}^t \alpha_i$. Công thức này rất hữu ích trong quá trình huấn luyện vì nó cho phép lấy mẫu $x_t$ trực tiếp từ $x_0$ mà không cần lặp qua các bước trung gian.
+
+Trong quá trình huấn luyện thực tế, ta sẽ lấy mẫu $x_t$ trực tiếp từ $x_0$ theo công thức sau:
+
+\begin{equation}
+    x_t = \sqrt{\bar{\alpha}_t}x_0 + \sqrt{1-\bar{\alpha}_t}\epsilon
+\end{equation}
+
+trong đó:
+\begin{itemize}
+    \item $x_t$ là mẫu được lấy từ phân phối $q(x_t, x_0)$
+    \item $x_0$ là dữ liệu ban đầu
+    \item $\epsilon$ là một mẫu nhiễu ngẫu nhiên được lấy từ phân phối tiêu chuẩn $\mathcal{N}(0, 1)$.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/cosine_beta_schedule.png}
+    \caption{Sự khác biệt giữa linear và cosine beta schedule. Cosine beta schedule có tốc độ phá hoại cấu trúc của dữ liệu gốc chậm ở những bước đầu ($\bar\alpha$ lớn, nghĩa là giữ lại được nhiều thông tin của dữ liệu gốc), nhưng tăng dần theo thời gian, giúp cho dữ liệu gốc bị phá hủy từ từ nhưng đến cuối chắc chắn vẫn bị nhiễu hoàn toàn. Ngược lại, Linear schedule nhanh chóng phá hủy cấu trúc của ảnh gốc, làm cho những timestep sau gần như là nhiễu hoàn toàn.}
+    \label{fig:schedule}
+\end{figure}
+\subsubsection*{2. Quá trình ngược (Reverse Process)}
+
+Quá trình ngược, hay còn gọi là quá trình khử nhiễu, có nhiệm vụ tái tạo lại dữ liệu ban đầu $x_0$ từ một mẫu nhiễu thuần túy $x_T \sim \mathcal{N}(0, \mathbf{I})$ (phân phối chuẩn tắc). Đây là quá trình học cách đảo ngược các bước thêm nhiễu của quá trình thuận. Quá trình này cũng là một chuỗi Markov, bắt đầu từ $x_T$ và dần dần khử nhiễu để đi về $x_0$:
+\begin{equation}
+    p_\theta(x_{t-1} | x_t) = \mathcal{N}(x_{t-1}; \mu_\theta(x_t, t), \Sigma_\theta(x_t, t))
+\end{equation}
+trong đó:
+\begin{itemize}
+    \item $p_\theta(x_{t-1} | x_t)$ là phân phối có điều kiện của $x_{t-1}$ khi biết $x_t$.
+    \item $\mu_\theta(x_t, t)$ là giá trị trung bình được ước lượng bởi một mạng nơ-ron (network) với tham số $\theta$. Mạng này (thường là một kiến trúc U-Net \cite{ronneberger2015u}) được huấn luyện để dự đoán lượng nhiễu đã được thêm vào ở mỗi bước $t$.
+    \item $\Sigma_\theta(x_t, t)$ là ma trận hiệp phương sai, cũng có thể được học hoặc cố định thành một giá trị. Trong các mô hình DDPM đơn giản, $\Sigma_\theta(x_t, t)$ thường được cố định là $\beta_t\mathbf{I}$ hoặc $\tilde{\beta}_t\mathbf{I}$, nơi $\tilde{\beta}_t = \frac{1-\bar{\alpha}_{t-1}}{1-\bar{\alpha}_t}\beta_t$. Chương trình chúng em sử dụng $\Sigma_\theta(x_t, t) = \tilde{\beta}_t\mathbf{I}$.
+\end{itemize}
+
+Để huấn luyện mô hình, thay vì tối ưu trực tiếp hàm likelihood $p_\theta(x_0)$, người ta tối ưu hóa giới hạn dưới biến phân (ELBO) của log-likelihood. Sau nhiều biến đổi, các nhà nghiên cứu đã chỉ ra rằng việc tối ưu hóa ELBO có thể được đơn giản hóa thành việc tối ưu một hàm mất mát (loss function) dễ tính toán hơn. Cụ thể, thay vì dự đoán giá trị trung bình $\mu_\theta$, mô hình được huấn luyện để dự đoán nhiễu $\epsilon \sim \mathcal{N}(0, \mathbf{I})$ đã được thêm vào ở bước $t$. Sử dụng phương pháp tái tham số hóa (reparameterization trick) $x_t = \sqrt{\bar{\alpha}_t}x_0 + \sqrt{1-\bar{\alpha}_t}\epsilon$, hàm mất mát đơn giản hóa có dạng \cite{ho2020denoising}:
+\begin{equation}
+L_{\text{simple}}(\theta) = \mathbb{E}_{t, x_0, \epsilon} \left[ ||\epsilon - \epsilon_\theta(x_t, t)||^2 \right] = \mathbb{E}_{t, x_0, \epsilon} \left[ ||\epsilon - \epsilon_\theta(\sqrt{\bar{\alpha}_t}x_0 + \sqrt{1-\bar{\alpha}_t}\epsilon, t)||^2 \right]
+\end{equation}
+trong đó $\epsilon_\theta$ là một hàm xấp xỉ (mạng nơ-ron) được huấn luyện để dự đoán $\epsilon$ từ $x_t$ và $t$. Trong quá trình suy luận (inference), mô hình bắt đầu với một mẫu nhiễu $x_T$ và lặp lại việc áp dụng bước khử nhiễu $T$ lần để tạo ra một mẫu dữ liệu sạch $x_0$.
+
+Sau khi mô hình $\epsilon_\theta(x_t, t)$ đã được huấn luyện để có thể dự đoán nhiễu từ một mẫu bị nhiễu ở bước $t$, ta có thể thực hiện quá trình ngược để tạo ra dữ liệu mới từ một mẫu nhiễu thuần túy $x_T \sim \mathcal{N}(0, \mathbf{I})$. Quá trình này lặp lại việc khử nhiễu từ bước $t=T$ về $1$.
+
+Cụ thể, để lấy mẫu $x_{t-1}$ từ $x_t$, ta thực hiện các bước sau:
+
+\begin{enumerate}
+    \item \textbf{Dự đoán nhiễu:} Sử dụng mạng nơ-ron đã huấn luyện để dự đoán nhiễu đã được thêm vào ở bước $t$:
+    $$ \epsilon_\theta(x_t, t) $$
+
+    \item \textbf{Lấy mẫu $x_{t-1}$:} Theo công thức được đề xuất trong bài báo DDPM \cite{ho2020denoising}, $x_{t-1}$ được lấy mẫu từ một phân phối Gauss, có thể được tham số hóa như sau:
+    \begin{equation}
+        x_{t-1} = \frac{1}{\sqrt{\alpha_t}} \left( x_t - \frac{1-\alpha_t}{\sqrt{1-\bar{\alpha}_t}} \epsilon_\theta(x_t, t) \right) + \sigma_t \mathbf{z}
+    \end{equation}
+    Trong đó:
+    \begin{itemize}
+        \item $\alpha_t = 1 - \beta_t$ và $\bar{\alpha}_t = \prod_{i=1}^{t} \alpha_i$.
+        \item $\mathbf{z}$ là một nhiễu Gauss ngẫu nhiên mới, $\mathbf{z} \sim \mathcal{N}(0, \mathbf{I})$, được thêm vào để đảm bảo tính ngẫu nhiên của quá trình sinh mẫu (trừ trường hợp $t=1$ thì $\mathbf{z}=0$).
+        \item $\sigma_t$ là độ lệch chuẩn của nhiễu trong quá trình ngược. Trong dự án này, giá trị này được đặt là $\sigma_t^2 = \tilde{\beta}_t = \frac{1-\bar{\alpha}_{t-1}}{1-\bar{\alpha}_t}\beta_t$.
+    \end{itemize}
+\end{enumerate}
+
+Bằng cách lặp lại quy trình trên từ $t=T, T-1, \dots, 1$, mô hình có thể biến đổi một bức ảnh nhiễu hoàn toàn $x_T$ thành một mẫu dữ liệu sạch $x_0$.
+
+\subsubsection *{3. Tăng tốc quá trình lấy mẫu với DDIM}
+Mặc dù phương pháp lấy mẫu của DDPM cho kết quả chất lượng cao, nó đòi hỏi một số lượng lớn các bước lặp (thường là $T=1000$ hoặc hơn), làm cho quá trình sinh mẫu rất chậm. Để giải quyết vấn đề này, chúng em trực tiếp sử dụng phương pháp lấy mẫu DDIM (Denoising Diffusion Implicit Models) \cite{song2020denoising}, một biến thể cho phép tăng tốc độ lấy mẫu một cách đáng kể mà không làm giảm chất lượng hình ảnh một cách đáng kể.
+
+Khác với DDPM, DDIM định nghĩa một quá trình sinh mẫu không phải Markov, cho phép bỏ qua nhiều bước trong chuỗi ngược. Điều này có được bằng cách tính toán một ước lượng của ảnh gốc $\hat{x}_0$ tại mỗi bước, sau đó sử dụng nó để điều hướng quá trình khử nhiễu.
+
+Đầu tiên, ta dự đoán $\hat{x}_0$ từ $x_t$ và nhiễu dự đoán $\epsilon_\theta(x_t, t)$:
+\begin{equation}
+    \hat{x}_0(t) = \frac{1}{\sqrt{\bar{\alpha}_t}} \left( x_t - \sqrt{1 - \bar{\alpha}_t} \epsilon_\theta(x_t, t) \right)
+    \label{eq:ddim_x0_pred}
+\end{equation}
+
+Sau đó, $x_{t-1}$ được tính toán một cách xác định (khi tham số $\eta=0$) như sau:
+\begin{equation}
+    x_{t-1} = \sqrt{\bar{\alpha}_{t-1}} \hat{x}_0(t) + \sqrt{1 - \bar{\alpha}_{t-1}} \cdot \epsilon_\theta(x_t, t)
+    \label{eq:ddim_sampling_step}
+\end{equation}
+
+Phương trình \ref{eq:ddim_sampling_step} là trường hợp đặc biệt của DDIM khi tham số $\eta=0$, tạo ra một quá trình lấy mẫu hoàn toàn xác định. Điều này không chỉ giúp ổn định quá trình sinh mẫu mà còn cho phép tạo ra các ảnh có chất lượng tương đương DDPM nhưng chỉ với một phần nhỏ số bước (ví dụ: 50-100 bước thay vì 1000). Do đó, việc áp dụng DDIM là một cải tiến quan trọng để tăng tốc độ sinh ảnh trong thực tế.
+
+
+
+\subsection{Kiến trúc Mạng Nơ-ron Khử nhiễu}\label{subsec:unet}
+Mạng nơ-ron khử nhiễu, được tham số hóa bởi $\theta$ và ký hiệu là $\epsilon_\theta$, là thành phần trung tâm của mô hình khuếch tán. Nhiệm vụ của mạng là xấp xỉ nhiễu $\epsilon \in \mathbb{R}^{C \times H \times W}$ từ một đầu vào bị nhiễu $x_t$ tại bước thời gian $t$. Để đạt được mục tiêu này, kiến trúc mạng phải thỏa mãn hai yêu cầu chính: (1) có khả năng xử lý dữ liệu dạng ảnh, nắm bắt được cấu trúc cục bộ và toàn cục; và (2) có cơ chế tích hợp linh hoạt thông tin điều kiện, tối thiểu là bước thời gian $t$, trong trường hợp này cần phải tích hợp thêm được các features từ ảnh $I_{LR}$. Kiến trúc U-Net, với cấu trúc encoder-decoder đối xứng và các skip connections, đã được chứng minh bằng thực nghiệm là một giải pháp tiêu chuẩn và hiệu quả cho bài toán này. Phiên bản U-Net được triển khai trong nghiên cứu này bao gồm các khối ResNet được điều biến và cơ chế Transformer Attention để tăng cường năng lực biểu diễn.
+
+\subsubsection*{1. Khối Nền tảng: ResNet Block với Điều biến Thích nghi} \label{subsec:resnet}
+Mỗi tầng trong kiến trúc U-Net được cấu thành từ các khối ResNet (ResnetBlock), thay vì các lớp tích chập đơn lẻ. Mỗi khối ResNet chứa hai lớp tích chập và một kết nối tắt, tuân theo công thức $F(x) + x$, giúp ổn định quá trình huấn luyện mạng sâu bằng cách giảm thiểu vấn đề tiêu biến gradient, cũng như giúp mạng chỉ học một phần dư $F(x)$ nhỏ, thay vì phải học những biến đổi phức tạp từ features này sang features khác.
+
+Để tích hợp thông tin về bước thời gian $t$, chúng em áp dụng cơ chế điều biến thích nghi. Đầu tiên, số nguyên $t$ được chuyển đổi thành một vector embedding $\mathbf{t}_{emb} \in \mathbb{R}^{d_{emb}}$ thông qua hàm mã hóa vị trí sin-cos (sinusoidal positional encoding). Công thức cho các thành phần của vector $\mathbf{t}_{emb}$ được định nghĩa như sau:
+\begin{align}
+    \mathbf{t}_{emb}(2i) &= \sin\left(\frac{t}{10000^{2i/d_{emb}}}\right) \\
+    \mathbf{t}_{emb}(2i+1) &= \cos\left(\frac{t}{10000^{2i/d_{emb}}}\right)
+\end{align}
+trong đó $i$ là chỉ số chiều của vector embedding, chạy từ $0$ đến $d_{emb}/2 - 1$.
+
+Vector $\mathbf{t}_{emb}$ sau đó được đưa qua một mạng Multi Layer Perceptron (MLP) hai lớp để sinh ra một cặp vector điều biến: vector tỷ lệ (scale) $\gamma$ và vector dịch chuyển (shift) $\beta$, cả hai đều có chiều bằng với số kênh của bản đồ đặc trưng trung gian. Quá trình này được gọi là FiLM (Feature-wise Linear Modulation) và được định nghĩa bởi:
+\begin{equation}
+    \text{FiLM}(h; \gamma, \beta) = \gamma \odot h + \beta
+\end{equation}
+trong đó $h$ là bản đồ đặc trưng và $\odot$ là phép nhân theo từng phần tử (element-wise product). Bằng cách áp dụng FiLM, mạng nơ-ron có thể điều chỉnh linh hoạt các kích hoạt của nó dựa trên mức độ nhiễu tại mỗi bước thời gian.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/resnet-1.png}
+    \caption{Sơ đồ khối ResNet Block với cơ chế điều biến FiLM để tích hợp thông tin thời gian.}
+    \label{fig:resnet_block}
+\end{figure}
+
+\subsubsection*{2. Cơ chế Attention: Khối Transformer với Cross-Attention}
+Một khối Transformer, bao gồm các mô-đun Self-Attention và Cross-Attention, được tích hợp vào tầng bottleneck của U-Net nhằm tăng cường khả năng mô hình hóa các phụ thuộc tầm xa và tích hợp điều kiện bên ngoài (đặc trưng từ ảnh $I_{LR}$). Vị trí bottleneck được lựa chọn một cách có chủ đích: tại đây, các bản đồ đặc trưng có kích thước không gian nhỏ, giúp giảm thiểu đáng kể gánh nặng tính toán. Gánh nặng này vốn là đặc tính cố hữu của cơ chế Scaled Dot-Product Attention, nền tảng hoạt động cho cả hai loại attention nói trên. Scaled Dot-Product Attention có thể được mô tả như dưới đây:
+\begin{equation}
+    \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+\end{equation}
+trong đó $Q, K, V$ lần lượt là các ma trận Query, Key, Value, và $d_k$ là chiều của Key vector.
+
+\paragraph{a) Self-Attention:} Cơ chế này tính toán mối tương quan giữa tất cả các cặp vector đặc trưng trong cùng một bản đồ. Bản đồ đặc trưng đầu vào $h \in \mathbb{R}^{C \times H \times W}$ được biến đổi thành một chuỗi các token $z \in \mathbb{R}^{N \times C}$ (với $N=H \times W$). Khi đó, $Q, K, V$ đều được tính từ $z$.
+\begin{equation}
+    z_{\text{sa}} = \text{Attention}(LN(z)W_Q, LN(z)W_K, LN(z)W_V)
+\end{equation}
+trong đó $LN$ là phép chuẩn hóa lớp (Layer Normalization) và $W_Q, W_K, W_V$ là các ma trận trọng số tuyến tính.
+
+\paragraph{b) Cross-Attention:} Cơ chế này cho phép các đặc trưng hình ảnh tương tác với thông tin điều kiện. Chuỗi đặc trưng hình ảnh $z$ được dùng để tạo ra Query, trong khi chuỗi embedding từ bối cảnh (context) $\mathbf{c} \in \mathbb{R}^{L \times d_c}$ được dùng để tạo ra Key và Value.
+\begin{equation}
+    z_{\text{ca}} = \text{Attention}(LN(z)W'_Q, \mathbf{c}W'_K, \mathbf{c}W'_V)
+\end{equation}
+Quá trình này cho phép mô hình tập trung có chọn lọc vào các phần liên quan của thông tin điều kiện để định hướng quá trình tạo sinh.
+
+Kết quả của mỗi khối attention được thêm vào đầu vào thông qua một kết nối tắt được kiểm soát bởi một tham số học được $g$, khởi tạo bằng 0 (kỹ thuật Re-zero), giúp ổn định giai đoạn đầu của quá trình huấn luyện: $z' = z + g \cdot z_{\text{attn}}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{img/attention.png}
+    \caption{Cấu trúc của khối Self-Attention được sử dụng trong chương trình. Đối với Cross-Attention, các ma trận K, V sẽ được tính toán từ context, chính là các features của $I_{LR}$ được trích xuất bởi RRDBNet. Lấy từ \cite{askari2022neural}, Cấp phép theo CC BY 4.0}
+    \label{fig:attention_block}
+\end{figure}
+
+\subsubsection*{3. Kiến trúc Tổng thể U-Net}
+Kiến trúc U-Net được cấu thành từ một nhánh mã hóa (encoder) và một nhánh giải mã (decoder) đối xứng.
+\begin{itemize}
+    \item \textbf{Nhánh mã hóa (Encoder)$\mathcal{E}$}: Bao gồm một chuỗi $L$ tầng. Tại mỗi tầng $l \in \{1, \dots, L\}$, các phép biến đổi bao gồm các khối ResNet theo sau bởi một phép giảm kích thước (downsampling), trong trường hợp này là một lớp tích chập có sải (strided convolution).
+    \item \textbf{Nhánh giải mã (Decoder)$\mathcal{D}$}: Có cấu trúc đối xứng, bao gồm $L$ tầng tăng mẫu (upsampling). Tại mỗi tầng $l$, đầu vào là kết quả từ tầng $l-1$ của nhánh giải mã, được kết hợp (bằng phép ghép kênh - concatenation) với đầu ra của tầng đối xứng $L-l$ từ nhánh mã hóa. Phép kết hợp này, hay còn gọi là kết nối tắt (skip connection), có vai trò cực kỳ quan trọng trong việc cho phép luồng thông tin tần số cao đi thẳng từ bộ mã hóa đến bộ giải mã, giúp bảo toàn các chi tiết không gian và hỗ trợ tái tạo hình ảnh sắc nét.
+\end{itemize}
+Tầng bottleneck, nằm giữa $\mathcal{E}$ và $\mathcal{D}$, là nơi áp dụng khối Transformer để xử lý các đặc trưng ngữ nghĩa ở cấp độ trừu tượng nhất. Cấu trúc U-Net tổng thể này cho phép mô hình tích hợp hiệu quả thông tin từ đa cấp độ phân giải để thực hiện quá trình khử nhiễu một cách chính xác.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1.0\textwidth]{img/u-net-illustration-correct-scale2.pdf}
+    \caption{Kiến trúc U-Net từ bài báo gốc. Trong báo cáo này, các lớp convolution được thay thế bằng các khối resnet, đồng thời tại vị trí bottleneck được thêm vào một khối transformer. Lấy từ \cite{ronneberger2015u}. Cấp phép theo CC BY 4.0}
+    \label{fig:unet_architecture}
+\end{figure}
+
+% --- CHƯƠNG 3 ---
+\chapter{Thực nghiệm}
+% \section{Tập dữ liệu và tiền xử lý}
+% Dự án sử dụng tập dữ liệu \textit{CelebA}. Các ảnh HR gốc được xử lý để tạo ra các cặp dữ liệu huấn luyện.
+% \begin{itemize}
+%     \item \textbf{Tạo ảnh LR:} Các ảnh HR được giảm kích thước với hệ số $4\times$ bằng phép nội suy bicubic để tạo ra các ảnh LR tương ứng.
+%     \item \textbf{Tiền xử lý cho pipeline RRDB-Diffusion:} file \textbf{preprocess\_data\_with\_rrdb.py} được sử dụng để tạo ra một tập dữ liệu chứa: ảnh LR, ảnh HR gốc, và ảnh HR được siêu phân giải bởi một mô hình RRDBNet đã được huấn luyện trước. Các file sẽ được lưu lại dưới dạng tensor để giảm thời gian chuẩn bị dữ liệu trong lúc huấn luyện. Dữ liệu này được dùng để huấn luyện mô hình khuếch tán tinh chỉnh kết quả của RRDBNet.
+% \end{itemize}
+
+% \section{Cài đặt huấn luyện}
+% \subsection{Huấn luyện RRDBNet}
+% Mô hình RRDBNet được huấn luyện bằng cách sử dụng hàm mất mát L1 giữa ảnh SR và ảnh HR gốc. Các tham số huấn luyện chính bao gồm:
+% \begin{itemize}
+%     \item Tốc độ học (Learning rate): $1 \times 10^{-4}$
+%     \item Trình tối ưu hóa (Optimizer): Adam
+%     \item Lịch trình tốc độ học (Scheduler): CosineAnnealingLR
+%     \item Số epochs: 60
+%     \item Kích thước batch (Batch size): 32
+% \end{itemize}
+
+% \subsection{Huấn luyện mô hình khuếch tán}
+% Mô hình U-Net trong pipeline khuếch tán được huấn luyện để dự đoán nhiễu được thêm vào phần dư (residual).
+% \begin{itemize}
+%     \item Tốc độ học: $1 \times 10^{-4}$
+%     \item Số bước thời gian (Timesteps): 1000
+%     \item Kích thước batch: 8 (do yêu cầu bộ nhớ cao)
+%     \item Mạng RRDBNet dùng để trích xuất đặc trưng điều kiện được đóng băng (frozen) trong quá trình huấn luyện U-Net.
+% \end{itemize}
+
+\section{Mô tả tập dữ liệu}
+\label{subsec:dataset_description}
+
+Dự án sử dụng tập dữ liệu \textbf{CelebA} (CelebFaces Attributes Dataset), một bộ dữ liệu thuộc tính khuôn mặt quy mô lớn và rất phổ biến trong các bài toán về thị giác máy tính, bao gồm cả siêu độ phân giải. Bộ dữ liệu này chứa hơn 200.000 hình ảnh chân dung của người nổi tiếng.
+
+Các đặc điểm chính của tập dữ liệu CelebA:
+\begin{itemize}
+    \item \textbf{Quy mô lớn:} Gồm 202.599 hình ảnh của 10.177 người nổi tiếng khác nhau.
+    \item \textbf{Chú thích thuộc tính:} Mỗi hình ảnh được gán nhãn với 40 thuộc tính nhị phân (ví dụ: Tóc vàng, Mỉm cười, Đeo kính,...). Mặc dù các thuộc tính này không được sử dụng trực tiếp trong bài toán siêu độ phân giải, chúng cho thấy sự đa dạng của dữ liệu.
+    \item \textbf{Phân chia tiêu chuẩn:} Bộ dữ liệu có một phân chia tiêu chuẩn được đề xuất sẵn, bao gồm 162.770 ảnh cho tập huấn luyện, 19.867 ảnh cho tập xác thực và 19.962 ảnh cho tập kiểm thử.
+\end{itemize}
+
+Trong khuôn khổ của bài toán siêu độ phân giải với tỉ lệ phóng đại $4\times$, các ảnh có độ phân giải thấp (Low-Resolution - LR) được tạo ra từ các ảnh gốc có độ phân giải cao (High-Resolution - HR) của CelebA. Cụ thể, ảnh HR được giảm kích thước 4 lần bằng phương pháp nội suy song khối (bicubic interpolation) để tạo ra ảnh LR tương ứng.
+
+Việc sử dụng CelebA đặc biệt phù hợp cho các mô hình siêu độ phân giải tập trung vào khuôn mặt người, vì nó cung cấp một lượng lớn dữ liệu đa dạng về góc mặt, biểu cảm, và điều kiện ánh sáng, giúp mô hình học cách tái tạo các chi tiết tinh xảo như kết cấu da, tóc và mắt một cách chân thực.
+
+\section{Mô tả phương pháp}
+\label{subsec:method_description}
+Để giải quyết bài toán siêu độ phân giải, dự án áp dụng một phương pháp kết hợp hai giai đoạn, tận dụng thế mạnh của hai kiến trúc mô hình tiên tiến: \textbf{Residual-in-Residual Dense Block - RRDB Network} và \textbf{Mô hình Khuếch tán (Diffusion Model)}.
+
+\subsubsection{Giai đoạn 1: Nâng cấp thô bằng RRDBNet}
+Giai đoạn đầu tiên sử dụng một mô hình dựa trên kiến trúc RRDB, có tên là RRDBNet, để thực hiện việc nâng cấp độ phân giải từ LR lên HR. Trong báo cáo này, chúng em chọn kiến trúc RRDB được lấy từ SRFlow \cite{lugmayr2020srflow}. Kiến trúc này cài đặt cấu trúc residual-in-residual và multiple dense skip connections không sử dụng batch normalization.
+
+\paragraph{Input, Output của RRDBNet:}
+\begin{itemize}
+\item \textbf{Input:} Một ảnh có độ phân giải thấp ($I_{LR}$).
+\item \textbf{Output:}
+\begin{itemize}
+\item Một ảnh đã được nâng cấp độ phân giải thô ($I_{HR-tho}$), có cùng kích thước với ảnh HR gốc.
+\item Một danh sách các đặc trưng (features) được trích xuất từ các lớp trung gian của RRDBNet. Các đặc trưng này sẽ được sử dụng để điều kiện hóa cho mô hình Diffusion ở giai đoạn sau.
+\end{itemize}
+\end{itemize}
+
+\paragraph{Kiến trúc RRDBNet:}
+Kiến trúc cốt lõi của RRDBNet bao gồm một chuỗi các khối RRDB được kết nối với nhau. Mỗi khối RRDB lại chứa nhiều Dense Blocks với các kết nối dư (residual connections).
+\begin{itemize}
+    \item \textbf{Kết nối đặc (Dense Connections):} Bên trong mỗi khối Dense Block, đầu ra của mỗi lớp tích chập được nối trực tiếp với đầu vào của tất cả các lớp theo sau nó. Điều này cho phép các đặc trưng từ các lớp nông hơn được tái sử dụng ở các lớp sâu hơn, giúp tăng cường dòng chảy của thông tin và gradient, đồng thời học được các đặc trưng phong phú hơn.
+    \item \textbf{Kết nối dư (Residual Connections):} Kiến trúc sử dụng kết nối dư ở nhiều cấp độ. Thứ nhất, có một kết nối dư bao quanh các Dense Block. Thứ hai, có một kết nối dư lớn hơn bao quanh toàn bộ khối RRDB. Cấu trúc ``residual-in-residual'' này giúp mô hình rất sâu có thể được huấn luyện một cách ổn định và hiệu quả hơn.
+\end{itemize}
+Trong dự án này, mô hình RRDBNet được huấn luyện để tối thiểu hóa hàm mất mát L1 (Mean Absolute Error) giữa ảnh HR do mô hình tạo ra và ảnh HR gốc (ground truth). Hàm mất mát L1 được ưu tiên hơn L2 (Mean Squared Error) vì nó có xu hướng tạo ra các kết quả sắc nét hơn và ít bị mờ.
+$$ \mathcal{L}_{L1} = \frac{1}{N} \sum_{i=1}^{N} | y_i - \hat{y}_i | $$
+Trong đó $y_i$ là giá trị pixel của ảnh HR gốc và $\hat{y}_i$ là giá trị pixel của ảnh do mô hình tạo ra.
+
+Kết quả của giai đoạn này là một ảnh đã được nâng cấp độ phân giải $4\times$. Mặc dù chất lượng đã được cải thiện đáng kể so với nội suy bicubic, ảnh này có thể vẫn còn thiếu các chi tiết vân chân thực và tự nhiên.
+
+\subsubsection{Giai đoạn 2: Tinh chỉnh chi tiết bằng Diffusion Model}
+Để khắc phục những hạn chế của giai đoạn 1 và thêm vào các chi tiết tinh vi, giai đoạn thứ hai sử dụng một mô hình khuếch tán có điều kiện (conditional diffusion model). Thay vì tạo ảnh từ nhiễu thuần túy, mô hình này được huấn luyện để tinh chỉnh kết quả đầu ra từ RRDBNet.
+
+Trong dự án này, quá trình ngược của diffusion model được điều kiện hóa bởi các features lấy từ RRDBNet. Cụ thể:
+\begin{itemize}
+    \item \textbf{Đầu vào:} Mô hình U-Net của quá trình khuếch tán nhận vào hai thông tin: (1) phần dư giữa ảnh HR và ảnh HR thô được tạo ra bởi RRDBNet bị thêm nhiễu ở bước $t$ ($x_t$), và (2) một list các features của ảnh $I_{LR}$ được tạo ra tại các bước trung gian khi RRDBNet inference.
+    \item \textbf{Đầu ra của U-Net:} Đầu ra của U-Net là một tensor biểu diễn phần nhiễu được ước tính ($\epsilon_{\theta}$) trong ảnh. Kết quả này sau đó được truyền cho DDIM Scheduler \cite{song2020denoising}. Scheduler sẽ sử dụng phần nhiễu dự đoán này để tính toán và tái tạo lại ảnh ở bước khử nhiễu tiếp theo ($x_{t-1}$).
+    \item \textbf{Đầu ra (Diffusion Model):} Mô hình học cách dự đoán phần dư (residual) giữa ảnh HR thô ($I_{HR-tho}$) và ảnh HR gốc ($I_{HR}$). Bằng cách này, mô hình khuếch tán không phải học lại toàn bộ cấu trúc của ảnh, mà chỉ cần tập trung vào việc bổ sung các chi tiết tần số cao (high-frequency details) và các vân bề mặt phức tạp còn thiếu.
+\end{itemize}
+Sự kết hợp giữa RRDBNet và Diffusion Model tạo thành một pipeline mạnh mẽ: RRDBNet nhanh chóng tạo ra một khung ảnh HR cơ bản, sau đó Diffusion Model thực hiện công việc tinh chỉnh, ``vẽ'' thêm các chi tiết tinh vi để tạo ra kết quả cuối cùng với chất lượng vượt trội, vừa sắc nét vừa tự nhiên.
+
+\section{Chi tiết thực hiện}
+\subsection{Xây dựng kiến trúc mô hình}
+Sau khi nhóm quyết định chọn đề tài là Super-Resolution, chúng em đã nghĩ ngay đến việc sử dụng diffusion model làm mô hình nền tảng, vì trong nhóm có bạn Đinh Việt Hoàng đang trực tiếp sử dụng diffusion model trong bài nghiên cứu ở lab, nắm được nền tảng và cách triển khai mô hình này. Trước tiên chúng em có hai ý tưởng, bước đầu tiên đều là nâng ảnh $I_{LR}$ lên kích thước của $I_{HR}$ bằng một phép nội suy cổ điển $I_{interpolation}$, sau đó:
+\begin{itemize}
+    \item Truyền qua một mạng nhiều lần, mỗi lần được điều kiện hóa bởi một timestep t khác nhau, đây là một biến thể của diffusion model, không học cách dự đoán nhiễu, mà trực tiếp tinh chỉnh ảnh từ từ để tăng độ chi tiết qua từng timestep.
+    \item Tính phần dư giữa ảnh $I_{HR}$ và $I_{interpolation}$, gọi là $I_{residual}$ (bằng cách lấy $I_{HR}$ trừ đi $I_{interpolation}$). Sau đó xây dựng diffusion model để học phần dư này, được điều kiện hóa bởi các features được trích xuất từ ảnh LR.
+\end{itemize}
+
+\subsubsection{Phân tích điểm mạnh, yếu}
+\paragraph{Kiến trúc 1: Trực tiếp tăng cường các chi tiết}
+\subparagraph{Ưu điểm}
+\begin{itemize}
+    \item \textbf{Tinh chỉnh trực tiếp}: Mô hình làm việc trực tiếp trên không gian ảnh, có thể dễ hình dung và kiểm soát hơn.
+    \item \textbf{Cải thiện lũy tiến (Progressive Improvement)}:  Bản chất lặp lại cho phép chất lượng ảnh được nâng cao từ từ. Trong quá trình suy luận có thể dừng giữa chừng nếu kết quả đã tốt.
+\end{itemize}
+\subparagraph{Nhược điểm}
+\begin{itemize}
+    \item \textbf{Tích tụ lỗi (Error Accumulation)}: Đây là rủi ro lớn nhất của phương pháp này. Nếu mạng mắc một lỗi nhỏ ở timestep sớm (ví dụ: tạo ra một artifact), lỗi đó có thể được khuếch đại lên ở các timestep sau, dẫn đến kết quả cuối cùng bị sai lệch nghiêm trọng.
+    \item \textbf{Chưa được khẳng định được tính hiệu quả trong thực tế}: Đây không phải là một mô hình diffusion tiêu chuẩn, và chưa chắc đã có thể đạt được kết quả tốt.
+\end{itemize}
+
+\paragraph{Kiến trúc 2: Học phần dư rồi cộng với ảnh được nội suy}
+\subparagraph{Ưu điểm}:
+\begin{itemize}
+    \item \textbf{Tập trung vào phần quang trọng}: Một trong những ưu điểm của residual learning, mô hình chỉ cần học các chi tiết tần số cao, còn các thông tin tần số thấp đã được phép nội suy xử lý. Mạng sẽ chỉ cần học một lượng thông tin thấp hơn.
+    \item \textbf{Tận dụng sức mạnh của Diffusion Model}: Phương pháp này khai thác trực tiếp thế mạnh cốt lõi của diffusion model: khả năng sinh ra dữ liệu phức tạp, chân thực và đa dạng. Nó có thể tạo ra các kết cấu (textures) cực kỳ thực tế, điều mà các mô hình tất định thường thất bại.
+    \item \textbf{Điều kiện hóa mạnh mẽ}: Việc điều kiện hóa (conditioning) quá trình sinh bằng các đặc trưng từ $I_{LR}$ thường là một cơ chế dẫn dắt rất hiệu quả. Nó đảm bảo rằng phần dư được sinh ra phải phù hợp về mặt ngữ nghĩa với nội dung của ảnh gốc.
+    \item \textbf{Tính ổn định của cấu trúc}: Vì phần lớn cấu trúc của ảnh cuối cùng đến từ $I_{interpolation}$, kết quả sẽ luôn được đảm bảo có bố cục tổng thể đúng với ảnh đầu vào. Diffusion model chỉ có nhiệm vụ ``lấp đầy'' các chi tiết, giảm nguy cơ tạo ra các vật thể hay cấu trúc không tồn tại (hallucination).
+    \item \textbf{Phù hợp với các nghiên cứu hiện đại}: Hướng tiếp cận này khá tương đồng với các mô hình sinh ảnh có điều kiện thành công gần đây (như Stable Diffusion, Imagen). Do đó, có rất nhiều tài liệu, kiến trúc (ví dụ: U-Net) và kinh nghiệm đã được cộng đồng kiểm chứng để có thể học hỏi và áp dụng.
+
+\end{itemize}
+
+\subparagraph{Nhược điểm}
+\begin{itemize}
+    \item \textbf{Độ phức tạp của Diffusion Model}: Việc triển khai và huấn luyện một diffusion model từ đầu là phức tạp, đòi hỏi hiểu biết về forward/reverse process, noise schedule, và các kỹ thuật sampling (DDPM, DDIM).
+    \item \textbf{Tốc độ suy luận chậm}: Với tính chất lặp đi lặp lại, diffusion model thường chậm hơn nhiều lần so với các mạng truyền thống.
+    \item \textbf{Phần dư và nền không khớp nhau}: Nếu phần dư và nền bị lệch, kết quả sẽ rất tệ, thậm chí không bằng phép nội suy thông thường
+\end{itemize}
+
+Sau khi phân tích ưu và nhược điểm, chúng em quyết định chọn phương án thứ hai, vì nó có khả năng thành công cao hơn. Cùng với việc chúng em cũng bị giới hạn về tài nguyên phần cứng, không nên mạo hiểm thử nghiệm với phương án thứ nhất.
+
+\subsection{Tìm kiếm và chuẩn bị dữ liệu}
+Sau khi xác định hướng nghiên cứu chính của dự án là Super-Resolution, nhóm đã cân nhắc đến các hạn chế về tài nguyên và thời gian. Để đảm bảo tính khả thi, chúng em quyết định thu hẹp phạm vi, tập trung vào một ngách cụ thể là \textbf{nâng cao độ phân giải cho ảnh chân dung}.
+
+Trong quá trình khảo sát, bộ dữ liệu CelebA đã nổi bật lên như một lựa chọn lý tưởng. Với kho dữ liệu hơn 200.000 hình ảnh chân dung, CelebA không chỉ đáp ứng về số lượng mà còn giúp tối ưu hóa quy trình làm việc do đã được phân chia sẵn thành ba tập riêng biệt: huấn luyện (train), kiểm định (validation) và kiểm tra (test). Cấu trúc này cho phép nhóm tập trung nguồn lực trực tiếp vào việc xây dựng và đánh giá mô hình.
+
+Vì những lý do trên, nhóm đã thống nhất lựa chọn CelebA làm bộ dữ liệu chính thức cho dự án.
+
+\subsection{Viết mã và huấn luyện diffusion model}
+\subsubsection{Xây dựng diffusion model}
+
+Trong quá trình nghiên cứu ở Lab, bạn Đinh Việt Hoàng đã từng xây dựng diffusion model rồi, nên bạn ấy trực tiếp sử dụng mã nguồn có sẵn. Mã nguồn bao gồm các thành phần sau:
+
+\begin{itemize}
+    \item \textbf{Kiến trúc U-Net:} Lõi của mô hình là một mạng U-Net, kiến trúc của mạng đã được trình bày ở phần \ref{subsec:unet}.
+    
+    \item \textbf{Time Embedding:} Để mô hình biết được nó đang ở bước khử nhiễu thứ $t$ nào, thông tin về thời gian $t$ được mã hóa thành một vector (time embedding) và đưa vào các khối của U-Net. Điều này cho phép mạng điều chỉnh hành vi dự đoán ở mỗi bước. Chi tiết đã được trình bày ở phần \ref{subsec:resnet}
+
+    \item \textbf{DiffusionTrainer:} Đây là một class có nhiệm vụ quản lý toàn bộ quá trình huấn luyện,. Mã nguồn tham chiếu tại \url{https://github.com/Hoang604/computer_vision_project/blob/main/src/trainers/diffusion_trainer.py}.
+
+    \begin{description}
+        \item[\texttt{\_\_init\_\_()}] 
+        Khởi tạo trainer, thiết lập các tham số cơ bản như tổng số bước thời gian (\textit{timesteps}) và thiết bị tính toán. Quan trọng nhất, phương thức này tính toán trước toàn bộ lịch nhiễu (\textit{noise schedule}) $\beta_t$ theo hàm cosine và các hằng số liên quan khác ($\alpha_t$, $\bar{\alpha}_t$, v.v.) cần thiết cho quá trình khuếch tán. Nó cũng thiết lập chế độ dự đoán của mô hình là ``noise ($\epsilon$)'' hoặc ``v\_prediction''.
+    
+        \item[\texttt{q\_sample()}]
+        Thực thi quá trình khuếch tán xuôi $q(x_t | x_0)$. Phương thức này nhận một mẫu dữ liệu sạch $x_0$ và một bước thời gian $t$, sau đó trả về phiên bản bị nhiễu hóa $x_t$ dựa trên công thức $x_t = \sqrt{\bar{\alpha}_t}x_0 + \sqrt{1 - \bar{\alpha}_t}\epsilon$, cùng với nhiễu $\epsilon$ đã được thêm vào.
+    
+        \item[\texttt{\_get\_training\_target()}]
+        Xác định mục tiêu (target) cho mạng nơ-ron dựa trên chế độ dự đoán đã được cấu hình. Nếu ở chế độ ``noise'', mục tiêu là nhiễu $\epsilon$. Nếu ở chế độ ``v\_prediction'', mục tiêu là một đại lượng được suy ra từ $x_0$ và $\epsilon$, giúp ổn định quá trình huấn luyện.
+    
+        \item[\texttt{\_perform\_batch\_step()}]
+        Thực hiện một bước tính toán duy nhất cho một batch dữ liệu. Phương thức này bao gồm việc thêm nhiễu vào dữ liệu, đưa dữ liệu bị nhiễu qua mô hình để nhận dự đoán, tính toán hàm mất mát (MSE loss) giữa dự đoán và mục tiêu. Trong quá trình huấn luyện, nó thực hiện thêm nhiệm vụ lan truyền ngược (backpropagation) và gradient accumulation.
+    
+        \item[\texttt{\_run\_validation\_epoch()}]
+        Thực hiện một chu kỳ đánh giá đầy đủ trên tập dữ liệu kiểm định (validation set). Phương thức này lặp qua toàn bộ tập kiểm định, tính toán giá trị mất mát trung bình mà không cập nhật trọng số của mô hình, nhằm đánh giá hiệu năng hiện tại.
+    
+        \item[\texttt{\_log\_and\_checkpoint\_epoch\_end()}]
+        Thực hiện các tác vụ cuối mỗi epoch. Các tác vụ này bao gồm ghi lại các chỉ số huấn luyện và kiểm định lên TensorBoard, điều chỉnh tốc độ học (learning rate), và lưu trạng thái của mô hình (checkpoint). Mô hình tốt nhất dựa trên mất mát kiểm định sẽ được lưu lại. Ngoài ra, phương thức này còn tạo ra các mẫu ảnh thử nghiệm, lưu vào TensorBoard để có thể theo dõi kết quả của mô hình theo thời gian thực.
+        
+        \item[\texttt{train()}]
+        Đây là vòng lặp huấn luyện chính. Nhiệm vụ điều phối toàn bộ quá trình huấn luyện qua nhiều epoch, gọi các phương thức con để xử lý các batch dữ liệu, thực hiện validation, ghi log và lưu trữ checkpoint.
+        
+        \item[\texttt{load\_checkpoint\_for\_resume()}]
+        Một hàm tiện ích để tải lại một checkpoint đã lưu. Nó khôi phục trạng thái của mô hình, bộ tối ưu hóa (optimizer), và lịch học (scheduler), cho phép tiếp tục một phiên huấn luyện bị gián đoạn.
+
+        \item[\texttt{load\_diffusion\_unet()}]
+        Một staticmethod để trực tiếp load pretrain unet, chỉ cần cung cấp đường dẫn đến file.pth
+    
+    \end{description}
+
+\end{itemize}
+
+\subsubsection{Xây dựng context extractor}
+Ý tưởng ban đầu của chúng em là sử dụng một mạng CNN với nhiều lớp và các residual connections. truyền ảnh $I_{LR}$ vào, sau đó output là một features tensor. Output này được cộng element wise vào tầng đầu tiên của unet để làm điều kiện điều hướng quá trình sinh của diffusion model. 
+
+\subsubsection{Huấn luyện mô hình, gặp phải vấn đề}
+Quá trình huấn luyện mô hình với context extractor đơn giản này gặp phải một vấn đề nghiêm trọng, đó là residual sinh ra không có hình dạng của ảnh gốc, không có kết cấu rõ ràng kể cả sau khi đã huấn luyện một thời gian khá dài. Sau một thời gian nghiên cứu, chúng em đưa ra lý do cho vấn đề này là \textbf{quá trình huấn luyện không ổn định do features extractor và unet được cập nhật liên tục, hai mạng này liên tục đuổi theo nhau, tạo nên sự dao động trong quá trình huấn luyện khiến kết quả không hội tụ}. 
+
+\subsubsection{Giải quyết vấn đề}
+Để giải quyết vấn đề này, chúng em cần 'frezee' một trong hai mạng trong quá trình huấn luyện. Lúc này em bắt đầu tìm kiếm các bài nghiên cứu liên quan về image super-resolution từ google scholar. Trong quá trình này, em bắt gặp bài báo SRDiff \cite{li2022srdiff}. Ý tưởng trong bài báo này cũng khá tương tự như của chúng em, nhưng thay vì train một features extractor cùng với U-Net, các nhà nghiên cứu trong bài báo này lấy features từ một mạng RRDB được pretrain, giúp cho quá trình huấn luyện ổn định hơn, đạt được kết quả ấn tượng.
+
+\subsubsection{Xây dựng và huấn luyện mô hình RRDBNet}
+Chúng em quyết định tiếp tục xây dựng mô hình theo kiến trúc được bài báo SRDiff \cite{li2022srdiff} đề xuất. Trong đó, các nhà nghiên cứu trực tiếp sử dụng kiến trúc RRDB được lấy từ SRFlow \cite{lugmayr2020srflow}, do đó em quyết định cũng sử dụng luôn kiến trúc này. Để huấn luyện mô hình, chúng em cải biên file diffusion\_trainer.py. Chỉnh sửa lại hàm loss cho phù hợp (dự đoán ảnh $I_{HR}$ thay vì $\epsilon$), loại bỏ các thành phần không cần thiết của diffusion model (như sampling), chỉnh sửa lại phần ghi log, không ghi ra phần residual được dự đoán, mà ghi ra ảnh $I_{HR}$ được tái tạo. Chỉnh sửa lại phần tiếp tục train các checkpoints, cùng với phần tải model để inference, do các hyperparameters của hai mô hình diffusion và RRDBNet là khác nhau.Quá trình huấn luyện diễn ra bình thường, không có vấn đề gì xảy ra. Validation loss giảm đều cùng với train loss, không có dấu hiệu overfiting.
+
+\subsubsection{Thay đổi pipeline}
+Sau khi huấn luyện xong mô hình RRDBNet và đánh giá kết quả, bạn Đinh Việt Hoàng nhận thấy mình vừa tạo ra một mô hình nâng độ phân giải thô rất tốt, tốt hơn nhiều so với nội suy Bicubic truyền thống cả về mặt định lượng lẫn định tính (xem Bảng \ref{tab:results}), vì vậy sẽ thật phí phạm nếu như mỗi lần sinh ảnh mới đều phải chạy RRDBNet để lấy features, mà lại không sử dụng kết quả cuối cùng vốn tốt hơn nhiều so với ý tưởng sử dụng nội suy truyền thống như trước đó. Sau khi bàn bạc với nhau, nhóm em quyết định thay đổi pipeline, trước tiên sử dụng RRDBNet để upscale ảnh lên độ phân giải cao làm ảnh nền $I_{HR-tho}$, sau đó dùng diffusion model để vẽ thêm các chi tiết lên ảnh $I_{HR-tho}$, tăng cường độ chi tiết của các kết cấu phức tạp. Để thực hiện được điều này, mạng U-Net cần thêm một lớp convolution để đưa các features về kích thước và số kênh mong muốn, cùng với thay đổi một chút về Dataset và file diffusion\_trainer.py
+
+\subsubsection{Chuẩn bị lại dữ liệu}
+Nhận thấy trong quá trình huấn luyện diffusion model với pipeline mới này, mỗi batch huấn luyện đều cần chạy RRDBNet một lần rất bất tiện, nên nhóm đã phân công bạn Đoàn Anh Hùng xử lý trước dữ liệu. Mục tiêu là tạo một thư mục bao gồm 4 thư mục con:
+\begin{itemize}
+    \item hr\_images: Chứa tất cả ảnh HR gốc, đã được resize về kích thước 160x160 để tăng tốc quá trình huấn luyện.
+    \item lr\_images: Chứa tất cả ảnh LR được tạo ra từ bộ ảnh HR bằng nội suy bicubic, kích thước 40x40.
+    \item hr\_rrdb\_upscaled: Chứa tất cả ảnh LR sau khi đã được nâng độ phân giải từ 40x40 lên 160x160 bằng RRDBNet.
+    \item features: Chứa các features được trích xuất bởi RRDBNet trong lúc nâng độ phân giải cho ảnh LR
+\end{itemize}
+
+Dữ liệu sau khi được xử lý đều được lưu lại dưới dạng file.pt để có thể lập tức tải thành torch.Tensor, tăng tốc độ xử lý
+
+\subsubsection{Tràn ổ cứng do dữ liệu quá lớn}
+Chúng em hoàn toàn không lường trước vấn đề này. Các features được trích xuất bởi RRDBNet là một list chứa hàng chục tensor, mỗi tensor có vài chục features. Tổng bộ nhớ của các features này cho tất cả ảnh trong bộ dữ liệu CelebA là rất lớn. Chúng em bị tràn ổ cứng trong quá trình chuẩn bị dữ liệu (hơn 1TB). Kế hoạch phá sản, sau đó chúng em quyết định lại chỉ chuẩn bị 3 thư mục hr\_images, lr\_images, và hr\_rrdb\_upscaled. Features sẽ được trích xuất trực tiếp trong quá trình huấn luyện. $I_{residual}$ sẽ được tính toán bằng cách lấy ảnh từ hr\_images trừ đi ảnh từ hr\_rrdb\_upscaled. 
+
+\subsubsection{Huấn luyện lại diffusion model}
+Chương trình để huấn luyện chỉ có một số thay đổi nhỏ. Trong hàm \_perform\_batch\_step, chỉ thêm vào phần extract features dử dụng RRDBNet. Dataset được chỉnh sửa lại để tải các ảnh LR, HR, HR\_RRDB\_upscaled, đồng thời tính toán $I_{residual}$. Quá trình huấn luyện diễn ra bình thường, validation loss giảm đều cùng với train loss, không có dấu hiệu overfitting. Residual được mô hình dự đoán có kết cấu giống với ảnh $I_{HR-tho}$, sau khi công lại với nhau cho hình ảnh tự nhiên, hiểm khi xuất hiện các chi tiết bị lỗi hoặc bất đồng bộ.
+
+\subsubsection{Fine-tune trên kích thước ảnh lớn hơn}
+Sau khi mô hình đã đạt kết quả tốt trên hình ảnh kích thước 160x160, chúng em quyết định thử tiếp tục fine-tune trên tập hình ảnh kích thước 320x320. Sau 5 epoch, loss có xu hướng giảm nhưng không đáng kể. Kết quả sinh ra không đánh giá hơn thua được thông qua mắt người nên chúng em quyết định dừng lại.
+
+\subsubsection{Đánh giá mô hình}
+Cả nhóm quyết định giao phần này cho bạn Nguyễn Quốc Hiếu. Các độ đo sử dụng bao gồm PSNR, SSIM, LPIPS, MAE và MSE. Với kinh nghiệm lập trình bash, bạn Hiếu đã viết ra một chương trình toàn diện, có thể đánh giá được kết quả của tất cả mô hình chỉ với một thao tác đơn giản. Kết quả đánh giá được lưu vào các file json.
+
+\subsubsection{Xây dựng giao diện web cho người dùng}
+Bạn Đoàn Anh Hùng là người đảm nhiệm xử lý phần này. Vì đây là một ứng dụng web đơn giản, bạn Hùng quyết định sử dụng Flask framework của python. Trước tiên, bạn thiết kế khung giao diện đơn giản, trang web dù có giao diện thô sơ nhưng có thể sử dụng được. Sau đó, bạn ấy sử dụng AI để thêm vào các thành phần css giúp trang web vừa có chức năng câng thiết, vừa có giao diện hiện đại hơn.
+
+\subsection{Một số cảm ngộ thu được sau khi hoàn thành project}
+\begin{itemize}
+    \item Trước khi viết mã nên dành thời gian ra để phân tích xem cấu trúc chương trình, cấu trúc thư mục nên được xây dựng như thế nào. Một cấu trúc hợp lý sẽ giúp cho người khác dễ dàng hiểu được chương trình của mình.
+    \item Trước khi chạy chương trình huấn luyện, nên thử chạy trước trên một tập dữ liệu nhỏ để chắc chắn chương trình không bị lỗi. Ngoài ra, sau khi huấn luyện xong một vài epoch, trước khi ghi log hay làm bất cứ thứ gì khác, nên lưu lại checkpoint. Có lần chúng em huấn luyện chương trình được 5 epoch (~10 tiếng) do phần ghi log bị lỗi nên chương trình bị crash, phần lưu checkpoint lại để phía sau phần ghi log nên mô hình huấn luyện ra bị mất sạch, chúng em lại phải bắt đầu lại từ đầu.
+    \item Viết khung html trước, sau đó yêu cầu AI thêm các hiệu ứng css là một cách xây dựng giao diện web rất nhanh và hiệu quả.
+    
+\end{itemize}
+
+\section{Kết quả và đánh giá}
+\subsection{Các độ đo đánh giá} \label{subsec:eval}
+Chúng em sử dụng năm độ đo phổ biến để đánh giá chất lượng ảnh một cách định lượng:
+\begin{itemize}
+\item \textbf{PSNR (Peak Signal-to-Noise Ratio):} Đo lường tỷ lệ giữa công suất tín hiệu tối đa và công suất nhiễu. Giá trị PSNR càng cao (đơn vị dB), chất lượng tái tạo càng tốt. 
+\[PSNR = 10 \cdot \log_{10}\left(\frac{MAX_I^2}{MSE}\right)\]
+trong đó $MAX_I$ là giá trị pixel tối đa.
+
+\item \textbf{SSIM (Structural Similarity Index):} Đo lường sự tương đồng về cấu trúc giữa hai ảnh, phản ánh cảm nhận của con người. Giá trị SSIM nằm trong khoảng $[-1, 1]$, càng gần $1$ thì hai ảnh càng giống nhau về cấu trúc.
+
+\item \textbf{LPIPS (Learned Perceptual Image Patch Similarity):} Là chỉ số được học, đánh giá sự khác biệt nhận thức giữa hai ảnh dựa trên các đặc trưng từ mạng nơ-ron sâu. Giá trị LPIPS càng thấp, hai ảnh càng được cảm nhận là giống nhau.
+
+\item \textbf{MSE (Mean Squared Error):} Đo lường trung bình bình phương sai khác giữa các giá trị pixel của hai ảnh. Giá trị MSE càng thấp, sự khác biệt càng nhỏ.
+\[MSE = \frac{1}{MN} \sum_{i=0}^{M-1}\sum_{j=0}^{N-1} [I(i,j) - K(i,j)]^2\]
+
+\item \textbf{MAE (Mean Absolute Error):} Đo lường trung bình giá trị tuyệt đối sai khác giữa các giá trị pixel của hai ảnh. Tương tự MSE, giá trị MAE càng thấp, sự khác biệt càng nhỏ.
+\[MAE = \frac{1}{MN} \sum_{i=0}^{M-1}\sum_{j=0}^{N-1} |I(i,j) - K(i,j)|\]
+
+\end{itemize}
+
+\subsection{Kết quả thực nghiệm}
+\begin{table}[h!]
+    \centering
+    \caption{Kết quả so sánh các phương pháp trên tập kiểm thử}
+    \label{tab:results}
+    \begin{tabular}{lccccc}
+        \toprule
+        \textbf{Phương pháp} & \textbf{PSNR (dB)} & \textbf{SSIM} & \textbf{LPIPS} & \textbf{MAE} & \textbf{MSE} \\
+        \midrule
+        Bicubic & $27.01$ & $0.821$ & $0.324$ & $0.054$ & $0.0091$ \\
+        RRDBNet & $30.02$ & $0.891$ & $0.147$ & $0.038$ & $0.0048$ \\
+        Diffusion (Refine RRDBNet) & $27.83$ & $0.841$ & $0.061$ & $0.050$ & $0.0080$ \\
+        Diffusion (Refine Bicubic) & None & None & None & None & None \\
+
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{img/combined_result.png} % Thay bằng ảnh so sánh kết quả của bạn
+    \caption{So sánh trực quan kết quả siêu phân giải trên một ảnh từ tập kiểm thử. Từ trái qua: LR, Bicubic, RRDBNet, Diffusion (Refine RRDBNet), HR gốc.}
+    \label{fig:visual_comparison}
+\end{figure}
+
+\newpage
+
+\subsection{Bình luận kết quả}
+
+Mô hình RRDB Net đã chứng minh sự cải thiện vượt trội so với phương pháp nội suy bicubic, cả về khía cạnh định lượng lẫn định tính. Kết quả thu được từ RRDB Net cho thấy chất lượng hình ảnh được nâng cao đáng kể, với độ chi tiết và sắc nét được cải thiện rõ rệt.
+
+Đối với phương pháp Diffusion, mặc dù các chỉ số định lượng thấp hơn so với RRDB Net, nhưng kết quả định tính lại cho thấy sự ưu việt rõ rệt. Hình ảnh được tái tạo bởi mô hình Diffusion đặc biệt sắc nét, với các chi tiết được phục hồi một cách rõ ràng và tự nhiên. Sự chênh lệch về mặt định lượng có thể được lý giải bởi việc mô hình Diffusion tập trung vào việc tinh chỉnh các chi tiết phức tạp như tóc. Mặc dù các chi tiết này được tái tạo rất tự nhiên, chúng có thể không hoàn toàn trùng khớp từng điểm ảnh so với ảnh gốc, dẫn đến sự gia tăng về giá trị lỗi (loss). Tuy nhiên, chính khả năng tái tạo các chi tiết phức tạp này đã góp phần nâng cao chất lượng định tính của ảnh, mang lại hình ảnh có độ chi tiết cao và tính chân thực vượt trội.
+
+
+% --- KẾT LUẬN ---
+\chapter*{Kết luận}
+\addcontentsline{toc}{chapter}{Kết luận}
+\section*{Những kết quả đạt được}
+Qua quá trình thực hiện đề tài, chúng em đã:
+\begin{itemize}
+    \item Nghiên cứu và nắm vững cơ sở lý thuyết của các phương pháp siêu phân giải ảnh tiên tiến là RRDBNet và mô hình khuếch tán.
+    \item Xây dựng thành công các pipeline hoàn chỉnh để huấn luyện và kiểm thử nhiều phương pháp SR khác nhau.
+    \item Triển khai và huấn luyện các mô hình, thu được các kết quả khả quan, chứng tỏ hiệu quả của các phương pháp học sâu so với phương pháp truyền thống.
+    \item Thực hiện so sánh và đánh giá chi tiết giữa các mô hình, cung cấp cái nhìn sâu sắc về ưu và nhược điểm của từng phương pháp.
+\end{itemize}
+
+\section*{Hạn chế}
+Bên cạnh những kết quả đã đạt được, đề tài vẫn còn một số hạn chế:
+\begin{itemize}
+    \item Thời gian huấn luyện các mô hình, đặc biệt là mô hình khuếch tán, còn rất dài và đòi hỏi tài nguyên phần cứng lớn.
+    \item Tốc độ suy luận (inference) của mô hình khuếch tán còn chậm do phải thực hiện nhiều bước khử nhiễu.
+    \item Tập dữ liệu được sử dụng có thể chưa đủ đa dạng để mô hình có thể tổng quát hóa tốt trên mọi loại ảnh trong thực tế.
+\end{itemize}
+
+\section*{Hướng phát triển}
+Dựa trên các kết quả và hạn chế của đề tài, một số hướng phát triển tiềm năng trong tương lai bao gồm:
+\begin{itemize}
+    \item Tổng hợp thêm nhiều dữ liệu đa dạng hơn để tăng tính tổng quát của mô hình
+    \item Thử nghiệm với các lịch trình nhiễu và phương pháp lấy mẫu khác nhau để tăng tốc độ suy luận của mô hình khuếch tán.
+    \item Khám phá các kiến trúc U-Net tiên tiến hơn hoặc các cơ chế điều kiện hóa hiệu quả hơn.
+    \item Tối ưu hóa tốc độ suy luận bằng các kỹ thuật như lượng tử hóa mô hình (quantization) hoặc chuyển đổi sang định dạng ONNX.
+
+\end{itemize}
+
+% ===============================================================
+% TÀI LIỆU THAM KHẢO VÀ PHỤ LỤC
+% ===============================================================
+
+% --- DANH MỤC TÀI LIỆU THAM KHẢO ---
+\printbibliography[heading=bibintoc, title={Danh mục tài liệu tham khảo}]
+
+% --- PHỤ LỤC ---
+\appendix
+
+\chapter{Mô hình Sinh Biến ẩn (Latent Variable Generative Models)} \label{latent_variable_model}
+
+\section{Giới thiệu chung}
+
+Mô hình sinh biến ẩn là một lớp các mô hình học máy có mục tiêu học một phân phối xác suất phức tạp của dữ liệu huấn luyện (ví dụ: hình ảnh, văn bản). Điểm đặc trưng của chúng là sử dụng một tập hợp các \textbf{biến ẩn} (latent variables), thường được ký hiệu là $z$, không được quan sát trực tiếp trong dữ liệu. Những biến này tồn tại trong một không gian có số chiều thấp hơn, gọi là \textbf{không gian ẩn} (latent space), và có nhiệm vụ nắm bắt các đặc trưng cốt lõi, trừu tượng của dữ liệu.
+
+Mục tiêu cuối cùng là có thể sinh ra các mẫu dữ liệu mới, ký hiệu là $\hat{x}$, bằng cách lấy mẫu từ không gian ẩn này.
+
+\section{Cấu trúc và Cơ chế hoạt động}
+
+Hầu hết các mô hình sinh biến ẩn (một ví dụ điển hình là Variational Autoencoder - VAE) có hai thành phần chính:
+
+\subsection{Bộ mã hóa (Encoder)}
+\begin{itemize}
+    \item \textbf{Nhiệm vụ:} Ánh xạ dữ liệu đầu vào $x$ từ không gian dữ liệu (thường có số chiều cao) vào không gian ẩn (có số chiều thấp hơn).
+    \item \textbf{Đầu ra:} Thay vì tạo ra một vector $z$ duy nhất, bộ mã hóa thường định nghĩa một phân phối xác suất trên không gian ẩn, ví dụ như phân phối chuẩn với vector trung bình $\mu$ và phương sai $\sigma^2$. Quá trình này được biểu diễn là $q(z|x)$. Một dữ liệu đầu vào $x$ sẽ được ánh xạ thành một phân phối xác suất. Tức là, với $x$ như thế này, $z$ có thể là như thế kia.
+\end{itemize}
+
+\subsection{Bộ giải mã (Decoder) / Mạng sinh (Generator)}
+\begin{itemize}
+    \item \textbf{Nhiệm vụ:} Nhận một điểm $z$ được lấy mẫu từ không gian ẩn và ánh xạ ngược nó trở lại không gian dữ liệu ban đầu.
+    \item \textbf{Đầu ra:} Một mẫu dữ liệu mới $\hat{x}$ tương tự như dữ liệu gốc. Quá trình này được biểu diễn là $p(x|z)$.
+\end{itemize}
+
+\textbf{Cơ chế hoạt động} có thể được tóm tắt qua hai giai đoạn:
+
+\begin{enumerate}
+    \item \textbf{Giai đoạn Huấn luyện:}
+    \begin{itemize}
+        \item Một mẫu dữ liệu $x$ từ tập huấn luyện được đưa vào bộ mã hóa để tính toán phân phối $q(z|x)$.
+        \item Một vector ẩn $z$ được lấy mẫu từ phân phối này (là phân phối của biến ẩn $z$ được sinh ra từ dữ liệu x đầu vào).
+        \item Vector $z$ được đưa vào bộ giải mã để tái tạo lại dữ liệu $\hat{x}$.
+        \item Mô hình được tối ưu bằng cách cực tiểu hóa một hàm mất mát, thường bao gồm hai thành phần:
+        \begin{itemize}
+            \item \textbf{Lỗi tái tạo (Reconstruction Loss):} Đo lường sự khác biệt giữa dữ liệu gốc $x$ và dữ liệu tái tạo $\hat{x}$.
+            \item \textbf{Lỗi chính quy hóa (Regularization Loss):} Thường là khoảng cách Kullback-Leibler ($D_{KL}$), nó buộc phân phối của các biến ẩn $q(z|x)$ phải gần với một phân phối tiền nghiệm (prior distribution) đã chọn trước (thường là phân phối chuẩn $N(0, I)$).
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{Giai đoạn Sinh dữ liệu:}
+    \begin{itemize}
+        \item Sau khi huấn luyện xong, bộ mã hóa thường được loại bỏ.
+        \item Để tạo ra một mẫu dữ liệu mới, ta chỉ cần lấy mẫu một vector $z_{\text{new}}$ ngẫu nhiên từ phân phối tiền nghiệm $N(0, I)$.
+        \item Đưa $z_{\text{new}}$ vào bộ giải mã đã được huấn luyện, đầu ra sẽ là một mẫu dữ liệu hoàn toàn mới $\hat{x}_{\text{new}}$.
+    \end{itemize}
+\end{enumerate}
+
+\section{Biến ẩn trong Diffusion Models}
+
+Mặc dù có cơ chế khác biệt, Diffusion Models có thể được xem như một mô hình biến ẩn phân cấp sâu (deep hierarchical latent variable model). Trong khuôn khổ này:
+
+\begin{itemize}
+    \item \textbf{Chuỗi biến ẩn:} Toàn bộ chuỗi các trạng thái trung gian $x_1, x_2, \dots, x_T$ được xem là các biến ẩn. Các biến này cùng nhau tạo thành một chuỗi Markov, trong đó trạng thái $x_t$ chỉ phụ thuộc vào $x_{t-1}$ (trong quá trình khuếch tán) hoặc $x_{t+1}$ (trong quá trình khử nhiễu).
+    
+    \item \textbf{Biến ẩn gốc ($x_T$):} Biến ẩn ở cuối chuỗi, $x_T$, đóng vai trò là biểu diễn ẩn "gốc". Nó được giả định tuân theo một phân phối tiền nghiệm đơn giản và đã biết, thường là phân phối chuẩn đẳng hướng (isotropic Gaussian), tức là $x_T \sim \mathcal{N}(0, \mathbf{I})$. Đây là điểm khởi đầu cho quá trình sinh dữ liệu.
+    
+    \item \textbf{Quá trình sinh dữ liệu (Decoder):} Quá trình khử nhiễu (denoising/reverse process) từ $x_T$ về $x_0$ đóng vai trò như một bộ giải mã mạnh mẽ. Nó thực hiện suy diễn (inference) trên chuỗi biến ẩn, bắt đầu từ việc lấy mẫu $x_T$ từ phân phối tiền nghiệm, sau đó lần lượt lấy mẫu $x_{t-1}$ từ phân phối $p_\theta(x_{t-1}|x_t)$ cho đến khi thu được dữ liệu cuối cùng $x_0$.
+\end{itemize}
+
+Khác với VAEs, Diffusion Models không có một bộ mã hóa (encoder) tường minh để ánh xạ một mẫu dữ liệu $x_0$ vào một biểu diễn ẩn $z$ có số chiều thấp. Thay vào đó, quá trình khuếch tán (forward process) định nghĩa một cách ngẫu nhiên để biến đổi bất kỳ $x_0$ nào thành nhiễu, và mô hình học cách đảo ngược quá trình này.
+
+\chapter{Nền tảng lý thuyết: Variational Lower Bound trong Diffusion Model} \label{VLB}
+
+\section{Vấn đề Tối ưu trong Mô hình Sinh}
+
+Mục tiêu chính của bất kỳ mô hình sinh nào, bao gồm cả Diffusion Model, là tối đa hóa khả năng hợp lý (log-likelihood) của dữ liệu huấn luyện, được biểu diễn là $\log p_\theta(x_0)$. Điều này có nghĩa là chúng ta muốn tìm bộ tham số $\theta$ của mô hình sao cho xác suất sinh ra dữ liệu thật là cao nhất.
+
+Tuy nhiên, việc tính toán trực tiếp $p_\theta(x_0)$ là bất khả thi (intractable). Lý do là vì $p_\theta(x_0)$ được định nghĩa thông qua một tích phân trên toàn bộ không gian của các biến ẩn $x_{1:T}$:
+$$
+p_\theta(x_0) = \int p_\theta(x_{0:T}) \, d x_{1:T}
+$$
+Tích phân này có số chiều cực lớn và không có dạng giải tích (analytically intractable), khiến việc tối ưu trực tiếp $\log p_\theta(x_0)$ là không thể.
+
+\section{Giải pháp: Sử dụng Chặn dưới Biến thiên (Variational Lower Bound - VLB)}
+
+Ý tưởng cốt lõi là thay vì tối đa hóa $\log p_\theta(x_0)$ một cách trực tiếp, chúng ta sẽ tối đa hóa một "chặn dưới" (lower bound) của nó. Chặn dưới này, được gọi là \textbf{Variational Lower Bound (VLB)} hay \textbf{Evidence Lower Bound (ELBO)}, dễ tính toán hơn và việc tối đa hóa nó cũng sẽ gián tiếp đẩy giá trị của $\log p_\theta(x_0)$ lên cao.
+
+Công thức VLB tổng quát được cho bởi:
+$$
+\log p_\theta(x_0) \ge \mathbb{E}_{q(x_{1:T}|x_0)} \left[ \log \frac{p_\theta(x_{0:T})}{q(x_{1:T}|x_0)} \right] := \mathcal{L}_{VLB}
+$$
+Trong đó:
+\begin{itemize}
+    \item $p_\theta(x_{0:T}) = p(x_T) \prod_{t=1}^T p_\theta(x_{t-1}|x_t)$ là xác suất đồng thời của dữ liệu và chuỗi biến ẩn theo mô hình sinh (quá trình nghịch - reverse process).
+    \item $q(x_{1:T}|x_0) = \prod_{t=1}^T q(x_t|x_{t-1})$ là một phân phối hậu nghiệm xấp xỉ (approximate posterior), trong Diffusion Model chính là \textbf{quá trình xuôi} (forward process) đã biết và cố định.
+\end{itemize}
+
+\section{Phân rã VLB cho Diffusion Model}
+
+Bằng cách khai triển công thức VLB với các thuộc tính của chuỗi Markov trong Diffusion Model, $\mathcal{L}_{VLB}$ có thể được phân rã thành thành các thành phần dễ hiểu hơn:
+$$
+\mathcal{L}_{VLB} = \mathcal{L}_T + \sum_{t=2}^{T} \mathcal{L}_{t-1} + \mathcal{L}_0
+$$
+Giải thích từng thành phần:
+\begin{itemize}
+    \item \textbf{$\mathcal{L}_T$ (Term cuối):}
+    $$
+    \mathcal{L}_T = - D_{KL}(q(x_T|x_0) || p_\theta(x_T))
+    $$
+    Thành phần này so sánh phân phối của biến ẩn cuối cùng $x_T$ (dưới quá trình xuôi) với phân phối tiền nghiệm (prior) $p_\theta(x_T)$ (thường là $\mathcal{N}(0, \mathbf{I})$). Do quá trình xuôi được thiết kế để $q(x_T|x_0)$ cũng là một phân phối chuẩn, thành phần này không có tham số cần học và có thể coi là một hằng số.
+
+    \item \textbf{$\mathcal{L}_{t-1}$ (Các term trung gian - Denoising Matching):}
+    $$
+    \mathcal{L}_{t-1} = - \mathbb{E}_{q(x_t|x_0)} \left[ D_{KL}(q(x_{t-1}|x_t, x_0) || p_\theta(x_{t-1}|x_t)) \right]
+    $$
+    Đây là phần quan trọng nhất. Mỗi $\mathcal{L}_{t-1}$ đo lường sự tương đồng (qua khoảng cách KL) giữa phân phối khử nhiễu một bước của mô hình $p_\theta(x_{t-1}|x_t)$ và phân phối khử nhiễu thực tế $q(x_{t-1}|x_t, x_0)$. Về cơ bản, nó buộc mô hình phải học cách "đảo ngược" quá trình thêm nhiễu một cách chính xác tại mỗi bước thời gian $t$.
+
+    \item \textbf{$\mathcal{L}_0$ (Term tái tạo - Reconstruction Term):}
+    $$
+    \mathcal{L}_0 = \mathbb{E}_{q(x_1|x_0)}[\log p_\theta(x_0|x_1)]
+    $$
+    Thành phần này đo lường khả năng mô hình tái tạo lại dữ liệu gốc $x_0$ từ trạng thái nhiễu đầu tiên $x_1$.
+\end{itemize}
+
+\section{Từ VLB đến Hàm mục tiêu Đơn giản hóa}
+
+Việc tối ưu trực tiếp tổng các khoảng cách KL trong $\mathcal{L}_{VLB}$ vẫn khá phức tạp. Các nghiên cứu sau đó đã chỉ ra rằng có thể bỏ qua các hệ số trọng số và tối ưu một hàm mục tiêu đơn giản hơn rất nhiều mà vẫn cho kết quả tốt.
+
+Hàm mục tiêu đơn giản hóa ($\mathcal{L}_{simple}$) được đề xuất như sau:
+$$
+\mathcal{L}_{simple} = \mathbb{E}_{t, x_0, \epsilon} \left[ ||\epsilon - \epsilon_\theta(x_t, t)||^2 \right]
+$$
+Trong đó:
+\begin{itemize}
+    \item $t$ được lấy mẫu đều từ $\{1, ..., T\}$.
+    \item $\epsilon \sim \mathcal{N}(0, \mathbf{I})$ là nhiễu ngẫu nhiên được lấy mẫu.
+    \item $x_t = \sqrt{\bar{\alpha}_t}x_0 + \sqrt{1-\bar{\alpha}_t}\epsilon$ được tạo ra bằng cách thêm nhiễu $\epsilon$ vào $x_0$.
+    \item $\epsilon_\theta(x_t, t)$ là nhiễu được \textbf{dự đoán} bởi mạng nơ-ron tại bước $t$.
+\end{itemize}
+Về bản chất, thay vì khớp các phân phối phức tạp, mô hình chỉ cần học một tác vụ đơn giản: \textbf{dự đoán nhiễu đã được thêm vào ảnh tại một bước bất kỳ}. Việc tối ưu hàm mục tiêu này tương đương với việc tối ưu một phiên bản có trọng số khác của VLB, trong đó các term khử nhiễu $\mathcal{L}_{t-1}$ được nhấn mạnh hơn.
+
+\subsection{Tóm tắt}
+\begin{itemize}
+    \item VLB cung cấp nền tảng lý thuyết vững chắc để huấn luyện Diffusion Model bằng cách tối đa hóa một chặn dưới của khả năng hợp lý.
+    \item Việc phân rã VLB cho thấy quá trình huấn luyện thực chất là việc khớp các bước khử nhiễu của mô hình với quá trình ngược lý thuyết.
+    \item Trong thực tế, một hàm mục tiêu đơn giản hơn (dự đoán nhiễu) được sử dụng, giúp việc huấn luyện hiệu quả và cho kết quả chất lượng cao.
+\end{itemize}
+
+
+\chapter{Kết quả đánh thực nghiệm} \label{results}
+\section{bicubic\_evaluation.json}
+\begin{lstlisting}
+    {
+    "Bicubic": {
+        "PSNR": 27.00685622913676,
+        "PSNR_std": 0.20282348970714498,
+        "SSIM": 0.821241021156311,
+        "SSIM_std": 0.004868172109127045,
+        "LPIPS": 0.3244906606582495,
+        "LPIPS_std": 0.006106553037969879,
+        "MSE": 0.00908619133480944,
+        "MSE_std": 0.00045343552319341505,
+        "MAE": 0.05387744653778963,
+        "MAE_std": 0.0014219008204451127
+    }
+}
+\end{lstlisting}
+
+\section{rrdb\_diffusion\_evaluation.json}
+\begin{lstlisting}
+    {
+    "Diffusion": {
+        "PSNR": 27.832103573915248,
+        "PSNR_std": 0.23827394257606502,
+        "SSIM": 0.8408425450325012,
+        "SSIM_std": 0.005222691688686609,
+        "LPIPS": 0.060628595714194655,
+        "LPIPS_std": 0.0023101549134648546,
+        "MSE": 0.0080186649142072,
+        "MSE_std": 0.0005166142917543967,
+        "MAE": 0.05025703858775206,
+        "MAE_std": 0.0015370147408601562
+    }
+}
+\end{lstlisting}
+
+\section{rrdb\_evaluation.json}
+\begin{lstlisting}
+    {
+    "RRDBNet": {
+        "PSNR": 30.02020355351434,
+        "PSNR_std": 0.22927475394968197,
+        "SSIM": 0.8906881809234619,
+        "SSIM_std": 0.003984799608588219,
+        "LPIPS": 0.1474481955743753,
+        "LPIPS_std": 0.004975395841557882,
+        "MSE": 0.004797322333802302,
+        "MSE_std": 0.0003099019218956582,
+        "MAE": 0.03831327642099215,
+        "MAE_std": 0.0011544775724113543
+    }
+}
+\end{lstlisting}
+
+\end{document}

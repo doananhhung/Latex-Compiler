@@ -1,0 +1,95 @@
+\documentclass[tikz, border=10pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, chains, calc}
+
+\begin{document}
+
+% Định nghĩa các kiểu khối cho sơ đồ
+\tikzset{
+    block/.style={
+        rectangle, 
+        draw, 
+        fill=blue!20, 
+        text width=8em, 
+        text centered, 
+        rounded corners, 
+        minimum height=3em
+    },
+    io/.style={
+        ellipse, 
+        draw, 
+        fill=green!20, 
+        text width=4em, 
+        text centered, 
+        minimum height=2em
+    },
+    sum/.style={
+        circle,
+        draw,
+        fill=orange!30,
+        minimum size=1cm,
+        node contents={+}
+    },
+    decision/.style={
+        diamond,
+        draw,
+        fill=red!20,
+        text width=6em,
+        text centered,
+        minimum height=2.5em,
+        aspect=2
+    },
+    line/.style={
+        draw, 
+        -latex'
+    }
+}
+
+% Sơ đồ cho ResnetBlock
+\begin{tikzpicture}[node distance=1cm and 1.5cm]
+
+    % == Main Path ==
+    \node (input_x) [io] {$x$};
+    \node (block1) [block, right=of input_x] {DenseBlock1(c\_in, c\_out)};
+    \node (film_op) [sum, right=1cm of block1, node contents={\small FiLM}];
+    \node (add_cond) [sum, right=of film_op];
+    \node (block2) [block, right=1cm of add_cond] {DenseBlock2(c\_out, c\_out)};
+    \node (add_res) [sum, right=of block2];
+    \node (output) [io, right=1cm of add_res] {output};
+
+    % == Time Embedding Path ==
+    \node (input_t) [io, above=1.5cm of input_x] {time\_emb};
+    \node (mlp) [block, right=of input_t, text width=6em] {MLP (Mish, Linear)};
+    \node (prepare) [block, above=0.5cm of film_op, fill=purple!20, text width=6em] {scale \& shift};
+
+    % == Conditional Input Path ==
+    \node (input_c) [io, above=of add_cond] {cond};
+
+    % == Residual Path ==
+    \node (res_conv) [block, below=1cm of block2, text width=10em] {res\_conv: Conv2d(1x1) or Identity};
+
+    % == Connections ==
+    % Main path
+    \path [line] (input_x) -- (block1);
+    \path [line] (block1) -- (film_op);
+    \path [line] (film_op) -- (add_cond);
+    \path [line] (add_cond) -- (block2);
+    \path [line] (block2) -- (add_res);
+    \path [line] (add_res) -- (output);
+
+    % Time embedding path
+    \path [line, dashed] (input_t) -- (mlp) node[midway, above]{};
+    \path [line] (mlp) -- (prepare);
+    \path [line] (prepare) -- (film_op) node[midway, right]{\tiny scale, shift};
+    
+    % Conditional input path
+    \path [line, dashed] (input_c) -- (add_cond) node[midway, right]{};
+
+    % Residual path
+    \path [line] (input_x.east) -- ++(0.5, 0) |- (res_conv.west);
+    \path [line] (res_conv.east) -| (add_res);
+\end{tikzpicture}
+
+\end{document}
